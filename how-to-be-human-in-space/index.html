@@ -14,6 +14,8 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+html,body{overflow-x:clip}
+p,li,dd,figcaption{text-wrap:pretty}
 @font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -167,7 +169,7 @@ dialog button{position:fixed;right:16px;bottom:16px;background:var(--o);color:#1
 <main>
 <section class="cover" id="top">
   <div class="in">
-    <p class="sub">A user manual for life without gravity</p>
+    <p class="sub">A user manual for life without gravity</p>
     <h1><span>How to be</span><span>human in</span><span>space</span></h1>
     <div class="fig" id="fig" title="Give him a spin"><svg viewBox="-210 -210 420 420" aria-hidden="true"></svg></div>
     <div class="own"><label>Property of <input id="who" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Your name"></label><a class="btn" href="#read">Read all 76 pages</a></div>
@@ -178,18 +180,18 @@ dialog button{position:fixed;right:16px;bottom:16px;background:var(--o);color:#1
 <section class="object">
   <img src="img/book-pair.webp" width="1400" height="1440" alt="Two copies of the book, one standing and one lying flat with orange page edges, in front of a dark planet">
   <div class="t">
-    <h2>A manual for life without gravity</h2>
+    <h2>A manual for life without gravity</h2>
     <dl class="facts">
-      <div><dt>The idea</dt><dd>Sleeping, washing, eating and exercising in space, explained as numbered steps.</dd></div>
-      <div><dt>The book</dt><dd>76 pages in nine chapters, from lift-off to Mars. Written and designed by Mansi More.</dd></div>
+      <div><dt>The idea</dt><dd>Sleeping, washing, eating and exercising in space, explained as numbered steps.</dd></div>
+      <div><dt>The book</dt><dd>76 pages in nine chapters, from lift-off to Mars. Written and designed by Mansi More.</dd></div>
       <div><dt>The look</dt><dd>Big numbers, simple pictograms, and orange, black and white throughout.</dd></div>
     </dl>
-    <p class="note">Book shown as a mockup.</p>
+    <p class="note">Book shown as a mockup.</p>
   </div>
 </section>
 
 <section class="reader" id="read">
-  <div class="top"><h2>Read the book</h2><p>Turn the pages with the arrows, your keyboard or a swipe. Tap a page to read it up close.</p></div>
+  <div class="top"><h2>Read the book</h2><p>Turn the pages with the arrows, your keyboard or a swipe. Tap a page to read it up close.</p></div>
   <div class="stage" id="stage" role="group" aria-label="Book pages"><div class="half l" id="L"></div><div class="half r" id="R"></div></div>
   <div class="bar"><p class="where" id="where" aria-live="polite"></p>
     <div class="nav"><button id="prev" aria-label="Previous page"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3"><path d="M14 3 6 11l8 8"/></svg></button><button id="next" aria-label="Next page"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3"><path d="m8 3 8 8-8 8"/></svg></button></div></div>
@@ -201,22 +203,22 @@ dialog button{position:fixed;right:16px;bottom:16px;background:var(--o);color:#1
   <div class="g">
     <div class="frame"><img id="anaI" src="img/anatomy.webp" width="4000" height="2000" loading="lazy" alt="The spread called Tears don't fall: numbered steps on the left page, a large drawing of an eye with an orange tear on the right"></div>
     <ul class="parts" id="parts">
-      <li><button type="button" aria-pressed="false" data-r=".02 .04 .27 .3"><b>The headline</b><span>Says the surprising part first.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-r=".02 .04 .27 .3"><b>The headline</b><span>Says the surprising part first.</span></button></li>
       <li><button type="button" aria-pressed="false" data-r=".29 .02 .49 .34"><b>The number</b><span>One figure to remember.</span></button></li>
-      <li><button type="button" aria-pressed="false" data-r=".015 .33 .26 .57"><b>The steps</b><span>What to do, in order.</span></button></li>
-      <li><button type="button" aria-pressed="false" data-r=".01 .72 .48 1"><b>Mars check</b><span>Why it matters on a longer trip.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-r=".015 .33 .26 .57"><b>The steps</b><span>What to do, in order.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-r=".01 .72 .48 1"><b>Mars check</b><span>Why it matters on a longer trip.</span></button></li>
     </ul>
   </div>
 </section>
 
 <section class="nums">
   <h2>One number per spread</h2>
-  <p class="lead">Pick one and the book opens at that page.</p>
+  <p class="lead">Pick one and the book opens at that page.</p>
   <ul id="nums"></ul>
 </section>
 
 <section class="verdict">
-  <h2>Are humans ready for Mars?</h2>
+  <h2>Are humans ready for Mars?</h2>
   <div class="tick" id="tick">
     <button type="button" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m7 21 9 9L34 9"/></svg>Ready</button>
     <button type="button" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m7 21 9 9L34 9"/></svg>Not yet</button>
@@ -230,8 +232,8 @@ dialog button{position:fixed;right:16px;bottom:16px;background:var(--o);color:#1
     <h2>Welcome back.</h2>
     <p class="sign">I have read this manual.<br>Signed, <b id="sig">the reader</b></p>
     <div class="col">
-      <p>How to Be Human in Space is written and designed by Mansi More. 250 x 250 mm, 76 pages, set in Barlow, Barlow Condensed and IBM Plex Mono.</p>
-      <p>Photographs courtesy of NASA unless noted. Full credits are on page 76.</p>
+      <p>How to Be Human in Space is written and designed by Mansi More. 250 x 250 mm, 76 pages, set in Barlow, Barlow Condensed and IBM Plex Mono.</p>
+      <p>Photographs courtesy of NASA unless noted. Full credits are on page 76.</p>
     </div>
     <p class="more"><a href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a><a href="../pannacea/">Next project: Pannacea</a><a href="../">All projects</a></p>
   </div>

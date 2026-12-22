@@ -15,6 +15,7 @@
 <link rel="preload" href="fonts/martian.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+p,li,dd,figcaption{text-wrap:pretty}
 @font-face{font-family:"Anek Latin";src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
 @font-face{font-family:"Martian Mono";src:url(fonts/martian.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap}
 :root{--ink:#131210;--paper:#EFEDE8;--silver:#C9CDD2;--patina:#8F959C;--red:#F0503A;--soft:#A5A29B;--pad:clamp(20px,5vw,88px);--mono:"Martian Mono",ui-monospace,monospace}
@@ -115,7 +116,7 @@ button,input{font:inherit;color:inherit}
 .end{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#0f0f10;align-items:stretch}
 .end img{width:100%;height:100%;object-fit:cover;max-height:min(110svh,1200px)}
 .end>div{padding:clamp(48px,6vw,104px) var(--pad);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(28px,3.6vw,60px)}
-.end h2{font-size:clamp(38px,5vw,84px)}
+.end h2{font-size:clamp(34px,3.5vw,62px);white-space:nowrap}
 .end p{max-width:27em;color:#CFCCC5}
 .end nav{display:flex;flex-wrap:wrap;gap:12px 28px}
 .end nav a{text-underline-offset:6px;text-decoration-thickness:1px}
@@ -147,35 +148,35 @@ button,input{font:inherit;color:inherit}
   <div class="plate">
     <canvas id="c" aria-hidden="true"></canvas>
     <div class="top"><h1 class="lock"><svg style="--in:#dfe1e4" aria-hidden="true"><use href="#mk"/></svg>HALIDE</h1>
-      <p class="day"><b id="dn">Day 1</b><span id="ds">Barely there. Scroll to wear it.</span></p></div>
-    <div class="bot"><p class="say">Silver rings with a word or number inside that slowly appears as you wear it.</p>
+      <p class="day"><b id="dn">Day 1</b><span id="ds">Barely there. Scroll to wear it.</span></p></div>
+    <div class="bot"><p class="say">Silver rings with a word or number inside that slowly appears as you wear it.</p>
       <label class="own"><span>Engrave your own word</span><input id="w" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Your word"></label></div>
   </div>
 </section>
 
 <section class="pack">
-  <h2>The pack is a roll of film</h2>
+  <h2>The pack is a roll of film</h2>
   <picture><img src="img/pack.webp" width="1900" height="1258" alt="An open matte black tube holding a silver ring engraved R01 F07, beside its lid with the HALIDE mark in silver foil"></picture>
 </section>
 
 <section class="spec">
   <img src="img/cap.webp" width="858" height="1080" loading="lazy" alt="The soft touch black lid with the split square H in silver foil">
   <dl>
-    <div><dt>The problem</dt><dd>Silver darkens with wear, so most brands coat it to stay shiny.</dd></div>
-    <div><dt>The idea</dt><dd>Use the darkening on purpose. The engraving starts almost invisible and appears as the silver ages.</dd></div>
-    <div><dt>The name</dt><dd>Silver halide is what makes photographic film work. The picture is there from the start, then it develops.</dd></div>
-    <div><dt>The tube</dt><dd>Soft-touch black, with a silver foil mark on the cap.</dd></div>
-    <div><dt>The band</dt><dd>A film-strip band with one red perforation.</dd></div>
+    <div><dt>The problem</dt><dd>Silver darkens with wear, so most brands coat it to stay shiny.</dd></div>
+    <div><dt>The idea</dt><dd>Use the darkening on purpose. The engraving starts almost invisible and appears as the silver ages.</dd></div>
+    <div><dt>The name</dt><dd>Silver halide is what makes photographic film work. The picture is there from the start, then it develops.</dd></div>
+    <div><dt>The tube</dt><dd>Soft-touch black, with a silver foil mark on the cap.</dd></div>
+    <div><dt>The band</dt><dd>A film-strip band with one red perforation.</dd></div>
   </dl>
 </section>
 
 <section class="mark" id="mark" aria-label="The HALIDE mark: a square split into a light half and a dark half, with one H across the split">
-  <div class="a"><svg viewBox="23.9 27 52.2 46" aria-hidden="true"><path d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="currentColor"/></svg><p>A light half and a dark half, like the two steps of developing film.</p></div>
-  <div class="b"><svg viewBox="23.9 27 52.2 46" aria-hidden="true"><path d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="currentColor"/></svg><p>One H across the split. Drag it.</p></div>
+  <div class="a"><svg viewBox="23.9 27 52.2 46" aria-hidden="true"><path d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="currentColor"/></svg><p>A light half and a dark half, like the two steps of developing film.</p></div>
+  <div class="b"><svg viewBox="23.9 27 52.2 46" aria-hidden="true"><path d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="currentColor"/></svg><p>One H across the split. Drag it.</p></div>
 </section>
 
 <section class="roll">
-  <div class="h"><h2>Every ring is a frame on a roll</h2><p>Roll 01 is HALIDE’s first year. Twelve designs to a roll. Pick a frame and the label follows.</p></div>
+  <div class="h"><h2>Every ring is a frame on a roll</h2><p>Roll 01 is HALIDE’s first year. Twelve designs to a roll. Pick a frame and the label follows.</p></div>
   <div class="film" id="film"><div class="in"><div class="perf" aria-hidden="true"></div><ol id="fr"></ol><div class="perf" aria-hidden="true"></div></div></div>
   <div class="band" aria-live="polite">
     <span class="lock"><svg aria-hidden="true"><use href="#mk"/></svg>HALIDE</span><span class="m">ROLL 01 / 12</span>
@@ -187,24 +188,24 @@ button,input{font:inherit;color:inherit}
 <section class="rounds">
   <h2>Less print, more black</h2>
   <ul>
-    <li><div class="p"><svg viewBox="0 0 100 100" role="img" aria-label="First mark: an H that fades"><defs><linearGradient id="fd" gradientUnits="userSpaceOnUse" x1="27" x2="74"><stop offset=".25" stop-color="#EAEBEE"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient></defs><path d="M.4 .4H99.600V99.600H.4z" fill="#121211" stroke="#EAEBEE" stroke-width=".8"/><path transform="translate(50 50) scale(.88) translate(-50 -50)" d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="url(#fd)"/></svg></div><b>Mark, first round</b><span>An H that fades from light to dark.</span></li>
-    <li><div class="p"><svg viewBox="0 0 100 100" role="img" aria-label="Final mark: a split square" style="color:#EFEDE8;--in:#1d1b18"><use href="#mk"/></svg></div><b>Mark, final</b><span>One square, split in two.</span></li>
-    <li><div class="p"><svg viewBox="0 0 300 420" role="img" aria-label="First pack: a film canister with a white label and a red edge"><defs><linearGradient id="g1"><stop stop-color="#191919"/><stop offset=".25" stop-color="#3c3c3c"/><stop offset=".62" stop-color="#151515"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient><linearGradient id="g2"><stop stop-color="#0a0a0a"/><stop offset=".22" stop-color="#2a2a2a"/><stop offset=".46" stop-color="#0e0e0e"/><stop offset="1" stop-color="#090909"/></linearGradient></defs><path d="M132 4h36v24h-36z" fill="#3a3a3a"/><rect y="22" width="300" height="38" rx="9" fill="url(#g1)"/><path d="M6 60h288v318H6z" fill="url(#g2)"/><path d="M6 110h288v216H6z" fill="#EFEDE8"/><path d="M6 110h288v7H6z" fill="#F0503A"/><rect y="378" width="300" height="38" rx="9" fill="url(#g1)"/><g fill="#131210"><text x="28" y="156" font-size="23" font-weight="650" style="font-stretch:125%" letter-spacing="1.400">HALIDE</text><g style="font-family:var(--mono)" font-size="14.500"><text x="28" y="194">FRAME 07</text><text x="28" y="219">925 · POSITIVE</text><text x="28" y="244">8.2 g</text><text x="28" y="269">HUID 7K2Q9A</text><text x="28" y="294">LATENT LINE: SEALED</text></g></g></svg></div><b>Pack, first round</b><span>White label with a red edge.</span></li>
+    <li><div class="p"><svg viewBox="0 0 100 100" role="img" aria-label="First mark: an H that fades"><defs><linearGradient id="fd" gradientUnits="userSpaceOnUse" x1="27" x2="74"><stop offset=".25" stop-color="#EAEBEE"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient></defs><path d="M.4 .4H99.600V99.600H.4z" fill="#121211" stroke="#EAEBEE" stroke-width=".8"/><path transform="translate(50 50) scale(.88) translate(-50 -50)" d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="url(#fd)"/></svg></div><b>Mark, first round</b><span>An H that fades from light to dark.</span></li>
+    <li><div class="p"><svg viewBox="0 0 100 100" role="img" aria-label="Final mark: a split square" style="color:#EFEDE8;--in:#1d1b18"><use href="#mk"/></svg></div><b>Mark, final</b><span>One square, split in two.</span></li>
+    <li><div class="p"><svg viewBox="0 0 300 420" role="img" aria-label="First pack: a film canister with a white label and a red edge"><defs><linearGradient id="g1"><stop stop-color="#191919"/><stop offset=".25" stop-color="#3c3c3c"/><stop offset=".62" stop-color="#151515"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient><linearGradient id="g2"><stop stop-color="#0a0a0a"/><stop offset=".22" stop-color="#2a2a2a"/><stop offset=".46" stop-color="#0e0e0e"/><stop offset="1" stop-color="#090909"/></linearGradient></defs><path d="M132 4h36v24h-36z" fill="#3a3a3a"/><rect y="22" width="300" height="38" rx="9" fill="url(#g1)"/><path d="M6 60h288v318H6z" fill="url(#g2)"/><path d="M6 110h288v216H6z" fill="#EFEDE8"/><path d="M6 110h288v7H6z" fill="#F0503A"/><rect y="378" width="300" height="38" rx="9" fill="url(#g1)"/><g fill="#131210"><text x="28" y="156" font-size="23" font-weight="650" style="font-stretch:125%" letter-spacing="1.400">HALIDE</text><g style="font-family:var(--mono)" font-size="14.500"><text x="28" y="194">FRAME 07</text><text x="28" y="219">925 · POSITIVE</text><text x="28" y="244">8.2 g</text><text x="28" y="269">HUID 7K2Q9A</text><text x="28" y="294">LATENT LINE: SEALED</text></g></g></svg></div><b>Pack, first round</b><span>White label with a red edge.</span></li>
     <li><div class="p"><img src="img/tube.webp" width="1030" height="1258" loading="lazy" alt="Final pack: silver foil on black"></div><b>Pack, final</b><span>Silver foil on black.</span></li>
   </ul>
 </section>
 
 <section class="kit" aria-label="Colours"><div class="i"><span>Ink</span></div><div style="background:var(--paper)"><span>Paper</span></div><div style="background:var(--silver)"><span>Silver</span></div><div style="background:var(--patina)"><span>Patina</span></div><div class="r" style="background:var(--red);padding:0"></div></section>
 <section class="type">
-  <div><p class="big">Aa 07</p><p>Anek Latin, set wide. Calm like the lettering on an old camera, and solid enough to engrave.</p></div>
-  <div><p class="big mo">R01·F07</p><p>Martian Mono, for the data along the edge of the film and for the engraving itself.</p></div>
+  <div><p class="big">Aa 07</p><p>Anek Latin, set wide. Calm like the lettering on an old camera, and solid enough to engrave.</p></div>
+  <div><p class="big mo">R01·F07</p><p>Martian Mono, for the data along the edge of the film and for the engraving itself.</p></div>
 </section>
 
 <section class="end">
   <img src="img/tube.webp" width="1030" height="1258" loading="lazy" alt="The ring sitting in its tube, engraving clearly readable">
   <div>
     <h2>Wear it.<br>Let it develop.</h2>
-    <p>Name, mark, packaging and system by Mansi More. Concept brand. The pack is shown as a mockup and the engraving is a sample.</p>
+    <p>Name, mark, packaging and system by Mansi More. Concept brand. The pack is shown as a mockup and the engraving is a sample.</p>
     <nav aria-label="More"><a href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a><a href="../how-to-be-human-in-space/">Next project: How to Be Human in Space</a><a href="../">All projects</a></nav>
   </div>
 </section>
