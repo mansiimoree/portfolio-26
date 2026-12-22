@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
-html{background:#000}body{background:#fff}
+html,body{background:#000}
 p,li,dd,figcaption{text-wrap:pretty}
 @font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -52,9 +52,16 @@ a{color:inherit}
 .spine{position:relative;z-index:2;background:#1C5C94;display:flex;align-items:center;justify-content:space-between;writing-mode:vertical-rl;padding:clamp(24px,3vw,52px) 0;font-weight:640;font-size:clamp(13px,1.05vw,17px);box-shadow:inset 5px 0 8px -4px rgba(0,0,0,.35),inset -5px 0 8px -4px rgba(0,0,0,.35)}
 .mast .f{position:absolute;z-index:2;left:5.4cqw;top:-.4cqw;font-family:"Archivo";font-weight:700;font-size:6.6cqw;letter-spacing:-.03em;line-height:1;color:#fff}
 .mast b{padding-top:6.6cqw}
-.lines{display:flex;justify-content:space-between;align-items:baseline;align-content:end;flex-wrap:wrap;gap:0 5cqw}
-.lines .lead{font-family:"Bodoni Moda",serif;font-weight:540;font-size:7.4cqw;line-height:1;letter-spacing:-.02em}
-.lines .yr{font-weight:520;font-size:max(3.2cqw,13px);line-height:1}
+.lines{display:flex;justify-content:space-between;align-items:flex-end;gap:4cqw}
+.lines .lead{font-family:"Bodoni Moda",serif;font-weight:540;font-size:6.8cqw;line-height:1;letter-spacing:-.015em;white-space:nowrap}
+.lines .yr,.lines a{font-weight:450;font-size:max(2.05cqw,12px);line-height:1.32;letter-spacing:.005em}
+.lines .yr{margin-top:1.5cqw}
+.lines ul{list-style:none;padding:0;margin:0;text-align:right}
+.lines a{display:block;padding:.85cqw 0;text-decoration:none;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.lines li:last-child a{padding-bottom:0}
+.lines a b{display:block;font-weight:650;color:var(--y)}
+.lines .nb{display:none}@container (max-width:560px){.lines .nb{display:inline}}
+.lines a:hover b,.lines a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
 @media (max-height:600px) and (min-aspect-ratio:1/1){.bot{display:none}.open{min-height:350px}.toc a{font-size:16px;padding:7px 0}}
 @media (prefers-reduced-motion:no-preference){.mast b{animation:rise 1.1s .15s cubic-bezier(.16,.8,.2,1) both}.mast .f{animation:come .6s .8s both}}
 @keyframes rise{from{transform:translateY(62%);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
@@ -97,6 +104,23 @@ a{color:inherit}
   .about{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* flow */
+.front::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:17%;background:linear-gradient(transparent,rgba(0,0,0,.62) 58%,#000);pointer-events:none}
+.work::before,.wh::after{content:"";position:absolute;z-index:1;left:0;right:0;pointer-events:none}
+.work::before{top:0;height:min(26%,300px);background:linear-gradient(#000,rgba(0,0,0,.72) 26%,rgba(0,0,0,.28) 62%,transparent)}
+.wh::after{bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.55) 55%,#000)}
+.work .t{z-index:2}
+.wp::before{left:auto;width:46%}
+.after{background:linear-gradient(#C5D888,#fff min(34vh,320px));color:#111}
+@media (max-width:760px){
+  .work .t{position:relative;left:0;right:0;bottom:0}
+  .wh::after{display:none}
+  .work::before{height:19vw}
+  .wp::before{width:100%;height:30vw}
+  .work img{-webkit-mask-image:linear-gradient(#000 72%,rgba(0,0,0,.45) 88%,transparent);mask-image:linear-gradient(#000 72%,rgba(0,0,0,.45) 88%,transparent)}
+  .wp img{-webkit-mask-image:linear-gradient(#000 84%,rgba(0,0,0,.4) 94%,transparent);mask-image:linear-gradient(#000 84%,rgba(0,0,0,.4) 94%,transparent)}
+  .work .t{padding-top:8px}
+}
 </style>
 </head>
 <body>
@@ -120,16 +144,21 @@ a{color:inherit}
     <i class="fade" aria-hidden="true"></i>
     </div>
     <div class="lines">
-      <p class="lead">Graphic designer</p>
-      <p class="yr">Portfolio 2026</p>
+      <div><p class="lead">Graphic designer</p><p class="yr">Portfolio 2026</p></div>
+      <ul>
+        <li><a href="halide/"><b>HALIDE</b>Silver rings</a></li>
+        <li><a href="how-to-be-human-in-space/"><b>How to Be Human <br class="nb">in Space</b>A 76 page manual</a></li>
+        <li><a href="pannacea/"><b>Pannacea</b>A raw mango cooler</a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<a class="work wh" href="halide/" style="--b:#0C0C0E;--c:#EFEDE8"><picture><img src="halide/img/pack.webp" width="1900" height="1258" alt="Silver ring in its matte black tube" loading="lazy"></picture><div class="t"><div><h2>HALIDE</h2><p>Silver rings with a word inside that slowly appears as you wear it. Branding and packaging.</p></div><span class="go">See HALIDE</span></div></a>
-<a class="work ws" href="how-to-be-human-in-space/" style="--b:#0D0E12;--c:#fff"><img src="img/space.webp" width="1620" height="1440" alt="The book standing on a black plinth in front of a planet" loading="lazy"><div class="t"><div><h2>How to be<br>human in<br>space</h2><p>A 76 page manual for life without gravity. Written, designed, and readable online from cover to cover.</p></div><span class="go">Read the book</span></div></a>
+<a class="work wh" href="halide/" style="--b:#000;--c:#EFEDE8"><picture><img src="halide/img/pack.webp" width="1900" height="1258" alt="Silver ring in its matte black tube" loading="lazy"></picture><div class="t"><div><h2>HALIDE</h2><p>Silver rings with a word inside that slowly appears as you wear it. Branding and packaging.</p></div><span class="go">See HALIDE</span></div></a>
+<a class="work ws" href="how-to-be-human-in-space/" style="--b:#000;--c:#fff"><img src="img/space.webp" width="1620" height="1440" alt="The book standing on a black plinth in front of a planet" loading="lazy"><div class="t"><div><h2>How to be<br>human in<br>space</h2><p>A 76 page manual for life without gravity. Written, designed, and readable online from cover to cover.</p></div><span class="go">Read the book</span></div></a>
 <a class="work wp" href="pannacea/" style="--b:#C5D888;--c:#17301B"><img src="pannacea/img/photo.webp" width="747" height="1000" alt="A hand holding the green Pannacea carton, with the tube, a glass of water and a cut raw mango" loading="lazy"><div class="t"><div><h2>Pannacea</h2><p>Me, designed as a raw mango cooler. Sour first, sweet after. Personal branding and packaging.</p></div><span class="go">See Pannacea</span></div></a>
 
+<div class="after">
 <section class="about">
   <h2>I start with one idea from everyday life and test it until it can carry a name, a pack and a launch.</h2>
   <dl>
@@ -141,6 +170,7 @@ a{color:inherit}
 </section>
 <a class="bye" href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a>
 <footer class="foot"><span>© 2026 Mansi More</span><a href="https://mansiimoree.github.io/portfolio/">Earlier work</a></footer>
+</div>
 </main>
 <script>
 /* The cover is built in layers. Moving a cursor or finger turns it slightly, so the depth shows. */
