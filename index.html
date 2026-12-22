@@ -29,15 +29,16 @@ a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
 /* ---------- opening: a magazine. Back cover, spine, front cover. ---------- */
-.open{--x:0;--y:#FFC526;position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(26px,2.5vw,44px) minmax(0,1fr);height:100svh;min-height:480px;max-height:62vw;background:#1C5C94;color:#fff;overflow:hidden}
-.front{position:relative;container-type:inline-size;overflow:hidden;background:#17110e}
-.front img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
-.front .top{z-index:2;pointer-events:none}
-.mast{position:absolute;z-index:1;left:0;right:0;top:4.6cqw;margin:0;text-align:center;font-family:"Bodoni Moda",serif;font-weight:640;color:var(--y);line-height:.72;transform:translate3d(calc(var(--x)*1.1cqw),0,0)}
-.mast b{display:block;font-weight:inherit;font-size:32.6cqw;letter-spacing:-.03em;margin-left:-.03em;white-space:nowrap}
-.mast i{position:absolute;left:5cqw;top:0}
-.front::after{content:"";position:absolute;z-index:2;inset:46% 0 0;background:linear-gradient(transparent,rgba(6,20,38,.5) 46%,rgba(6,16,30,.82));pointer-events:none}
-.lines{position:absolute;z-index:3;left:5cqw;right:5cqw;bottom:4.6cqw}
+.open{--x:.35;--v:0;--y:#FFC526;position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(26px,2.5vw,44px) minmax(0,1fr);height:100svh;min-height:480px;max-height:62vw;background:#1C5C94;color:#fff;overflow:hidden}
+.front{position:relative;container-type:inline-size;overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(160cqw) rotateY(calc(var(--x)*6.5deg)) rotateX(calc(var(--v)*-4deg))}
+.scene img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;pointer-events:none}
+.fig{transform:translateZ(8cqw) scale(.975)}
+.shd{opacity:.85;transform:translate3d(calc(1.6cqw - var(--x)*2.6cqw),1.8cqw,-9cqw) scale(1.07)}
+.mast{position:absolute;left:0;right:0;top:4.6cqw;margin:0;text-align:center;font-family:"Bodoni Moda",serif;font-weight:640;color:var(--y);line-height:.72;transform:translateZ(-12cqw) scale(1.035)}
+.mast b{display:block;font-weight:inherit;font-size:32.6cqw;letter-spacing:-.03em;margin-left:-.03em;white-space:nowrap;--d:#9C680A;text-shadow:calc(var(--x)*0.16cqw) 0.11cqw 0 var(--d),calc(var(--x)*0.32cqw) 0.22cqw 0 var(--d),calc(var(--x)*0.48cqw) 0.33cqw 0 var(--d),calc(var(--x)*0.64cqw) 0.44cqw 0 var(--d),calc(var(--x)*0.80cqw) 0.55cqw 0 var(--d)}
+.fade{position:absolute;inset:50% -10% -8%;background:linear-gradient(transparent,rgba(0,0,0,.55) 50%,rgba(0,0,0,.9));transform:translateZ(9cqw);pointer-events:none}
+.lines{position:absolute;inset:0;padding:0 5cqw 4.8cqw;z-index:3;transform:translate3d(calc(var(--x)*.9cqw),0,0);pointer-events:none}.lines a{pointer-events:auto}
 .back{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,52px);background:var(--y);color:#13283d}
 .back .big{font-family:"Bodoni Moda",serif;font-weight:560;font-size:min(4.95vw,11svh);line-height:1.02;letter-spacing:-.035em}
 .toc{list-style:none;padding:0;margin:0}
@@ -50,6 +51,7 @@ a{color:inherit}
 .mast .f{position:absolute;z-index:2;left:5.4cqw;top:-.4cqw;font-family:"Archivo";font-weight:700;font-size:6.6cqw;letter-spacing:-.03em;line-height:1;color:#fff}
 .mast b{padding-top:6.6cqw}
 .lines{display:flex;justify-content:space-between;align-items:flex-end;gap:5cqw}
+.lines .lead,.lines a b{text-shadow:0 .3cqw .9cqw rgba(0,0,0,.6)}
 .lines .lead{font-family:"Bodoni Moda",serif;font-weight:560;font-size:11.6cqw;line-height:.95;letter-spacing:-.035em}
 .lines ul{list-style:none;padding:0;margin:0;text-align:right;display:grid;gap:2.2cqw}
 .lines a{display:block;text-decoration:none;font-weight:480;font-size:max(2.9cqw,14px);line-height:1.25;white-space:nowrap}
@@ -113,9 +115,12 @@ a{color:inherit}
   </div>
   <div class="spine" aria-hidden="true"><span>Mansi More</span><span>Portfolio 2026</span></div>
   <div class="front">
-    <img src="img/cover.webp" width="1194" height="1650" alt="Mansi in a blue and white kurta, taking a mirror photo in a café hung with marigold garlands">
+    <div class="scene">
     <h1 class="mast"><span class="f">Mansi</span> <b>MORE</b></h1>
-    <img class="top" src="img/cover-top.webp" width="1194" height="825" alt="">
+    <img class="shd" src="img/cover-shadow.webp" width="300" height="432" alt="">
+    <img class="fig" src="img/cover-figure.webp" width="1194" height="1720" alt="Mansi in a blue and white kurta, taking a mirror photo">
+    <i class="fade" aria-hidden="true"></i>
+    </div>
     <div class="lines">
       <p class="lead">Graphic<br>designer</p>
       <ul>
@@ -144,12 +149,18 @@ a{color:inherit}
 <footer class="foot"><span>© 2026 Mansi More</span><a href="https://mansiimoree.github.io/portfolio/">Earlier work</a></footer>
 </main>
 <script>
-/* The masthead sits behind her, so it shifts slightly as you move. */
+/* The cover is built in layers. Moving a cursor or finger turns it slightly, so the depth shows. */
 (()=>{
 const o=document.getElementById('open');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-let x=0,t=0,raf=0;const go=()=>{raf=0;x+=(t-x)*.09;o.style.setProperty('--x',x.toFixed(3));if(Math.abs(t-x)>.004)raf=requestAnimationFrame(go)};
-const to=c=>{t=Math.max(-1,Math.min(1,1-c/innerWidth*2));if(!raf)raf=requestAnimationFrame(go)};
-o.addEventListener('pointermove',e=>to(e.clientX),{passive:true});o.addEventListener('touchmove',e=>to(e.touches[0].clientX),{passive:true});
+let x=1,v=.4,a=.35,b=0,raf=0,on=true,hand=-1e5;
+const go=t=>{raf=0;if(!on||document.hidden)return;
+  if(t-hand>2200){a=Math.sin(t/2600+1.2)*.62;b=Math.cos(t/3500)*.4}
+  x+=(a-x)*.055;v+=(b-v)*.055;o.style.setProperty('--x',x.toFixed(4));o.style.setProperty('--v',v.toFixed(4));raf=requestAnimationFrame(go)};
+const wake=()=>{if(!raf)raf=requestAnimationFrame(go)};
+const to=(X,Y)=>{const r=o.getBoundingClientRect();a=Math.max(-1,Math.min(1,(X-r.left)/r.width*2-1));b=Math.max(-1,Math.min(1,(Y-r.top)/r.height*2-1));hand=performance.now();wake()};
+o.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')to(e.clientX,e.clientY)},{passive:true});
+o.addEventListener('touchmove',e=>to(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)wake()}).observe(o);document.addEventListener('visibilitychange',wake);wake();
 })();
 </script>
 </body>
