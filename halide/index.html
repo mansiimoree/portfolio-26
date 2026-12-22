@@ -125,7 +125,7 @@ button,input{font:inherit;color:inherit}
 @media (max-width:760px){
   .plate .bot{flex-direction:column;align-items:flex-start;gap:20px}
   .own{width:100%;max-width:21em}
-  .pack{min-height:0;display:block}.pack picture{position:static;display:block}.pack img{height:auto}
+  .pack{min-height:0;display:block}.pack picture{position:static;display:block}.pack img{height:auto;object-fit:contain}
   .pack h2{padding-bottom:28px}
   .spec{grid-template-columns:minmax(0,1fr)}
   .spec dl div{grid-template-columns:5.6em minmax(0,1fr)}
@@ -155,7 +155,7 @@ button,input{font:inherit;color:inherit}
 
 <section class="pack">
   <h2>The pack is a roll of film</h2>
-  <picture><source media="(max-width:760px)" srcset="img/ring.webp"><img src="img/pack.webp" width="1900" height="1258" alt="An open matte black tube holding a silver ring engraved R01 F07, beside its lid with the HALIDE mark in silver foil"></picture>
+  <picture><img src="img/pack.webp" width="1900" height="1258" alt="An open matte black tube holding a silver ring engraved R01 F07, beside its lid with the HALIDE mark in silver foil"></picture>
 </section>
 
 <section class="spec">
@@ -190,7 +190,7 @@ button,input{font:inherit;color:inherit}
     <li><div class="p"><svg viewBox="0 0 100 100" role="img" aria-label="First mark: an H that fades"><defs><linearGradient id="fd" gradientUnits="userSpaceOnUse" x1="27" x2="74"><stop offset=".25" stop-color="#EAEBEE"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient></defs><path d="M.4 .4H99.600V99.600H.4z" fill="#121211" stroke="#EAEBEE" stroke-width=".8"/><path transform="translate(50 50) scale(.88) translate(-50 -50)" d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="url(#fd)"/></svg></div><b>Mark, first round</b><span>An H that fades from light to dark.</span></li>
     <li><div class="p"><svg viewBox="0 0 100 100" role="img" aria-label="Final mark: a split square" style="color:#EFEDE8;--in:#1d1b18"><use href="#mk"/></svg></div><b>Mark, final</b><span>One square, split in two.</span></li>
     <li><div class="p"><svg viewBox="0 0 300 420" role="img" aria-label="First pack: a film canister with a white label and a red edge"><defs><linearGradient id="g1"><stop stop-color="#191919"/><stop offset=".25" stop-color="#3c3c3c"/><stop offset=".62" stop-color="#151515"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient><linearGradient id="g2"><stop stop-color="#0a0a0a"/><stop offset=".22" stop-color="#2a2a2a"/><stop offset=".46" stop-color="#0e0e0e"/><stop offset="1" stop-color="#090909"/></linearGradient></defs><path d="M132 4h36v24h-36z" fill="#3a3a3a"/><rect y="22" width="300" height="38" rx="9" fill="url(#g1)"/><path d="M6 60h288v318H6z" fill="url(#g2)"/><path d="M6 110h288v216H6z" fill="#EFEDE8"/><path d="M6 110h288v7H6z" fill="#F0503A"/><rect y="378" width="300" height="38" rx="9" fill="url(#g1)"/><g fill="#131210"><text x="28" y="156" font-size="23" font-weight="650" style="font-stretch:125%" letter-spacing="1.400">HALIDE</text><g style="font-family:var(--mono)" font-size="14.500"><text x="28" y="194">FRAME 07</text><text x="28" y="219">925 · POSITIVE</text><text x="28" y="244">8.2 g</text><text x="28" y="269">HUID 7K2Q9A</text><text x="28" y="294">LATENT LINE: SEALED</text></g></g></svg></div><b>Pack, first round</b><span>White label with a red edge.</span></li>
-    <li><div class="p"><img src="img/ring.webp" width="1136" height="1596" loading="lazy" alt="Final pack: silver foil on black"></div><b>Pack, final</b><span>Silver foil on black.</span></li>
+    <li><div class="p"><img src="img/tube.webp" width="1030" height="1258" loading="lazy" alt="Final pack: silver foil on black"></div><b>Pack, final</b><span>Silver foil on black.</span></li>
   </ul>
 </section>
 
@@ -201,7 +201,7 @@ button,input{font:inherit;color:inherit}
 </section>
 
 <section class="end">
-  <img src="img/ring.webp" width="1136" height="1596" loading="lazy" alt="The ring sitting in its tube, engraving clearly readable">
+  <img src="img/tube.webp" width="1030" height="1258" loading="lazy" alt="The ring sitting in its tube, engraving clearly readable">
   <div>
     <h2>Wear it.<br>Let it develop.</h2>
     <p>Name, mark, packaging and system by Mansi More. Concept brand. The pack is shown as a mockup and the engraving is a sample.</p>
