@@ -81,10 +81,12 @@ a{color:inherit}
 .wp img{left:auto;right:0;width:46%;object-position:50% 40%}
 .wp .t{right:calc(46% + var(--pad));flex-direction:column;align-items:flex-start}
 
-.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,120px);padding:clamp(64px,10vw,170px) var(--pad) clamp(48px,7vw,120px)}
-.about h2{font-weight:760;font-stretch:88%;font-size:clamp(34px,5.4vw,92px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
-.about dl div{padding:16px 0;border-top:2px solid var(--ink)}
-.about dt{font-weight:750}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(56px,8vw,130px) clamp(28px,6vw,110px);padding:clamp(72px,10vw,170px) var(--pad) clamp(56px,7vw,120px)}
+.about .say{grid-column:1/-1;max-width:17em;font:560 clamp(33px,5vw,84px)/1.08 "Bodoni Moda",serif;letter-spacing:-.022em;text-wrap:balance}
+.about h2{font:560 clamp(44px,5.6vw,96px)/1 "Bodoni Moda",serif;letter-spacing:-.025em;text-wrap:balance}
+.about dl div{padding:clamp(18px,1.9vw,30px) 0;border-top:1.5px solid var(--ink)}.about dl div:last-child{border-bottom:1.5px solid var(--ink)}
+.about dt{font-weight:650;font-size:16px;line-height:1.3;margin-bottom:8px}
+.about dd{font:540 clamp(23px,2.05vw,35px)/1.24 "Bodoni Moda",serif;letter-spacing:-.008em}
 .bye{display:block;text-decoration:none;font-weight:820;font-stretch:78%;font-size:min(7.75vw,170px);letter-spacing:-.045em;line-height:1;padding:0 var(--pad);white-space:nowrap}
 .bye:hover{color:#C43F08}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:clamp(20px,3vw,44px) var(--pad) clamp(22px,3vw,40px)}
@@ -111,7 +113,16 @@ a{color:inherit}
 .wh::after{bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.55) 55%,#000)}
 .work .t{z-index:2}
 .wp::before{left:auto;width:46%}
-.after{background:linear-gradient(#C5D888,#fff min(34vh,320px));color:#111}
+.after{--ink:#13283d;background:linear-gradient(#C5D888,#FFC526 min(40vh,380px),#FFC526 calc(100% - min(36vh,330px)),#D98A0A calc(100% - min(24vh,220px)),#5e2f02 calc(100% - min(11vh,110px)),#000);color:#13283d;padding-bottom:min(36vh,330px)}
+.fin{position:relative;background:#000;color:#fff;overflow:hidden;min-height:min(100svh,1100px);display:flex;align-items:flex-end}
+.fin img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 34%);mask-image:linear-gradient(to right,transparent,#000 34%)}
+.fin::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:20%;background:linear-gradient(#000,transparent)}
+.ft{position:relative;z-index:2;padding:0 var(--pad) clamp(28px,3.4vw,52px);width:100%}
+.fin h2{font:640 clamp(96px,18.2vw,340px)/.8 "Bodoni Moda",serif;letter-spacing:-.035em;color:#FFC526;margin-left:-.03em;white-space:nowrap}
+.fin h2 span{display:block;color:#fff;font-size:.34em;line-height:1;font-weight:540;letter-spacing:-.015em;margin:0 0 .12em .08em}
+.mail{display:inline-block;margin-top:clamp(28px,3.4vw,56px);font:540 clamp(24px,3vw,50px)/1.15 "Bodoni Moda",serif;letter-spacing:-.012em;text-decoration:none}.mail:hover{color:#FFC526}
+.lk{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px;font-weight:600}.lk a{text-underline-offset:5px;text-decoration-thickness:1.5px}
+.cr{margin-top:26px;font-size:15px;opacity:.75}
 @media (max-width:760px){
   .work .t{position:relative;left:0;right:0;bottom:0}
   .wh::after{display:none}
@@ -120,6 +131,13 @@ a{color:inherit}
   .work img{-webkit-mask-image:linear-gradient(#000 72%,rgba(0,0,0,.45) 88%,transparent);mask-image:linear-gradient(#000 72%,rgba(0,0,0,.45) 88%,transparent)}
   .wp img{-webkit-mask-image:linear-gradient(#000 84%,rgba(0,0,0,.4) 94%,transparent);mask-image:linear-gradient(#000 84%,rgba(0,0,0,.4) 94%,transparent)}
   .work .t{padding-top:8px}
+}
+@media (max-width:760px){
+  .fin{display:block;min-height:0}
+  .fin img{position:static;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 48%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.12) 90%,transparent);mask-image:linear-gradient(#000 48%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.12) 90%,transparent)}
+  .fin::before{height:22vw}
+  .ft{margin-top:-56vw}
+  .fin h2{font-size:26.6vw}
 }
 </style>
 </head>
@@ -144,7 +162,7 @@ a{color:inherit}
     <i class="fade" aria-hidden="true"></i>
     </div>
     <div class="lines">
-      <div><p class="lead">Graphic designer</p><p class="yr">Portfolio 2026</p></div>
+      <div><p class="lead">Graphic designer</p><p class="yr">Branding, packaging, editorial</p></div>
       <ul>
         <li><a href="halide/"><b>HALIDE</b>Silver rings</a></li>
         <li><a href="how-to-be-human-in-space/"><b>How to Be Human <br class="nb">in Space</b>A 76 page manual</a></li>
@@ -160,17 +178,18 @@ a{color:inherit}
 
 <div class="after">
 <section class="about">
-  <h2>I start with one idea from everyday life and test it until it can carry a name, a pack and a launch.</h2>
-  <dl>
-    <div><dt>Works in</dt><dd>Branding, packaging, editorial, advertising and UI/UX</dd></div>
-    <div><dt>Best at</dt><dd>Work that starts from scratch</dd></div>
-    <div><dt>Uses</dt><dd>Illustrator, Photoshop, Figma and Canva</dd></div>
-    <div><dt>Looking for</dt><dd>An internship in a studio or brand team</dd></div>
-  </dl>
+<p class="say">I start with one idea from everyday life and test it until it can carry a name, a pack and a launch.</p>
+<h2>What I do best</h2>
+<dl><div><dt>How I work</dt><dd>Fast learner. I enjoy researching to solve problems and to make things make sense.</dd></div><div><dt>Strengths</dt><dd>Best at work that starts from scratch, and flexible enough to take on almost anything.</dd></div><div><dt>Interested in</dt><dd>Everyday life, traditional handwork, paper folding, travel stories and K-dramas.</dd></div><div><dt>Design tools</dt><dd>Hands on with Illustrator, Photoshop, Figma and Canva.</dd></div><div><dt>Focus</dt><dd>Graphic design, branding, packaging, editorial, advertising and UI/UX.</dd></div><div><dt>Looking for</dt><dd>An internship in a studio or brand team.</dd></div></dl>
 </section>
-<a class="bye" href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a>
-<footer class="foot"><span>© 2026 Mansi More</span><a href="https://mansiimoree.github.io/portfolio/">More work</a></footer>
 </div>
+<section class="fin">
+<img src="img/closing.webp" width="1120" height="1973" loading="lazy" alt="Mansi winking and holding up two fingers, in a paisley bandana">
+<div class="ft"><h2><span>Want</span> MORE?</h2>
+<a class="mail" href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a>
+<p class="lk"><a href="https://mansiimoree.github.io/portfolio/">More work</a><a href="#open">Back to the cover</a></p>
+<p class="cr">© 2026 Mansi More</p></div>
+</section>
 </main>
 <script>
 /* The cover is built in layers. Moving a cursor or finger turns it slightly, so the depth shows. */
