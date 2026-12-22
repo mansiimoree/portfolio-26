@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Be Human in Space, a book by Mansi More</title>
+<meta name="description" content="A user manual for life without gravity. Read all 76 pages of the book, written and designed by Mansi More.">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to Be Human in Space">
+<meta property="og:description" content="A user manual for life without gravity. A 76 page book, written and designed by Mansi More.">
+<meta property="og:image" content="https://mansiimoree.github.io/portfolio-26/how-to-be-human-in-space/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--o:#F05A1E;--k:#111;--w:#fff;--pad:clamp(20px,5vw,80px);--cond:"Barlow Condensed","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--k);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 clamp(17px,1.35vw,20px)/1.5 "Barlow",system-ui,sans-serif;color:var(--w);background:var(--k);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+h1,h2{font-family:var(--cond);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(44px,7.4vw,120px)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:4px}
+.haz{height:clamp(20px,4.4svh,40px);background:repeating-linear-gradient(135deg,var(--o) 0 14px,var(--k) 14px 34px);background-size:auto}
+
+/* cover */
+.cover{position:relative;height:100svh;min-height:560px;max-height:1200px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.cover .in{flex:1;padding:clamp(22px,4.4svh,48px) var(--pad) clamp(18px,3svh,32px);display:flex;flex-direction:column;position:relative}
+.sub{font:500 clamp(11px,1.05vw,15px)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+h1{color:var(--o);font-size:min(16.5vw,27svh);margin-top:clamp(10px,1.6svh,18px);position:relative;pointer-events:none}
+h1 span{display:block}
+.fig{position:absolute;right:-3.5vw;bottom:-2svh;height:min(74svh,62vw);aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.fig:active{cursor:grabbing}
+.fig svg{width:100%;height:100%;overflow:visible}
+.own{margin-top:auto;display:flex;gap:18px 40px;align-items:baseline;flex-wrap:wrap;position:relative;z-index:2;max-width:56%}
+.own label{font:500 clamp(12px,1.05vw,15px)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;display:flex;gap:12px;align-items:baseline}
+.own input{background:none;border:0;border-bottom:1px solid #fff;border-radius:0;width:clamp(120px,17vw,260px);padding:4px 0;text-transform:uppercase;font-size:16px;outline:0}
+.own input:focus{border-color:var(--o);box-shadow:0 1px 0 var(--o)}
+.btn{display:inline-block;background:var(--o);color:#111;font-weight:600;text-decoration:none;padding:12px 20px;line-height:1.2}
+.btn:hover{background:#fff}
+
+/* object */
+.object{background:#0D0F13;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,72px);padding-right:var(--pad);overflow:hidden}
+.object img{width:100%;height:100%;object-fit:cover;object-position:32% 50%;min-height:min(92svh,900px);-webkit-mask-image:linear-gradient(to right,#000 72%,transparent 99%);mask-image:linear-gradient(to right,#000 72%,transparent 99%)}
+.object h2{font-size:clamp(42px,5.6vw,92px);margin-bottom:clamp(28px,5vw,72px)}
+dl.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid #33363c}
+dt{color:var(--o);font-weight:600}
+.note{color:#9a9da3;font-size:15px;margin-top:28px}
+
+/* reader */
+.reader{background:#fff;color:var(--k);padding:clamp(56px,8vw,120px) var(--pad) clamp(48px,6vw,96px)}
+.reader .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,44px)}
+.reader .top p{max-width:30em}
+.stage{position:relative;max-width:min(100%,calc((100svh - 150px)*2));margin:0 auto;aspect-ratio:2/1;perspective:2600px;touch-action:pan-y;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.half{position:absolute;top:0;width:50%;height:100%;background-size:200% 100%;background-color:#e9e9e9;box-shadow:0 18px 50px -18px rgba(0,0,0,.45)}
+.half.l{left:0;background-position:0 0}.half.r{right:0;background-position:100% 0}
+.half.none{visibility:hidden}
+.half.l::after,.half.r::after{content:"";position:absolute;inset:0;pointer-events:none}
+.half.l::after{background:linear-gradient(to left,rgba(0,0,0,.26),rgba(0,0,0,0) 5%)}
+.half.r::after{background:linear-gradient(to right,rgba(0,0,0,.26),rgba(0,0,0,0) 5%)}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%;z-index:3;pointer-events:none}
+.leaf .half{width:100%;left:0;right:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .back{transform:rotateY(180deg)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:min(100%,calc((100svh - 150px)*2));margin:22px auto 0}
+.bar .nav{display:flex;gap:8px}
+.bar button{width:56px;height:48px;background:var(--k);color:#fff;display:grid;place-items:center}
+.bar button:hover:not(:disabled){background:var(--o);color:#111}
+.bar button:disabled{opacity:.22;cursor:default}
+.bar svg{width:22px;height:22px}
+.where{font-weight:600}
+.chap{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin-top:clamp(36px,5vw,72px)}
+.chap button{width:100%;display:block}
+.chap svg{width:100%;height:auto;aspect-ratio:119/104;background:var(--bg);transition:transform .25s}
+.chap button:hover svg{transform:translateY(-6px)}
+.chap span{display:block;padding-top:8px;font-size:clamp(13px,1.1vw,17px);line-height:1.25;font-weight:600}
+.chap [aria-current=true] span{color:#C43F08;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* anatomy */
+.ana{background:var(--k);padding:clamp(64px,9vw,140px) var(--pad)}
+.ana h2{margin-bottom:clamp(28px,4vw,56px)}
+.ana .g{display:grid;grid-template-columns:minmax(0,3.6fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.frame{aspect-ratio:2/1;overflow:hidden;background:#fff;position:relative}
+.frame img{width:100%;height:100%;transform-origin:0 0;transition:transform .8s cubic-bezier(.6,0,.15,1)}
+.parts{list-style:none;padding:0}
+.parts li{border-top:1px solid #3a3a3a}
+.parts button{width:100%;padding:clamp(12px,1.5vw,22px) 0}
+.parts b{display:block;font-weight:600;color:var(--o);font-size:1.15em;line-height:1.25}
+.parts span{color:#c9c9c9}
+.parts [aria-pressed=true] b{color:#fff}
+.parts [aria-pressed=true]{box-shadow:inset 0 3px 0 var(--o)}
+
+/* numbers */
+.nums{background:var(--o);color:var(--k);padding:clamp(64px,9vw,140px) var(--pad)}
+.nums p.lead{max-width:32em;margin:18px 0 clamp(36px,5vw,72px);font-weight:600}
+.nums ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:clamp(32px,4.4vw,72px) clamp(28px,4vw,72px);align-items:flex-start}
+.nums b{display:block;font:900 clamp(92px,15.2vw,270px)/.78 var(--cond);letter-spacing:-.02em}
+.nums b i{font-style:normal;font-size:.36em;letter-spacing:0;margin-left:.12em}
+.nums span{display:block;max-width:15em;margin-top:clamp(12px,1.4vw,22px);font-weight:600;line-height:1.3}
+.nums button:hover b{color:#fff}
+.nums :focus-visible{outline-color:#111}
+
+/* verdict */
+.verdict{background:#fff;color:var(--k);padding:clamp(72px,11vw,180px) var(--pad)}
+.verdict h2{font-size:clamp(54px,11.5vw,200px)}
+.tick{display:flex;flex-wrap:wrap;gap:20px 64px;margin-top:clamp(32px,5vw,72px)}
+.tick button{display:flex;align-items:center;gap:18px;font:900 clamp(34px,4.6vw,76px)/1 var(--cond);text-transform:uppercase}
+.tick svg{width:1.05em;height:1.05em;border:5px solid var(--k);flex:none}
+.tick path{stroke:var(--o);stroke-width:6;fill:none;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .35s}
+.tick [aria-pressed=true] path{stroke-dashoffset:0}
+.answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.3,0,.1,1)}
+.answer.on{grid-template-rows:1fr}
+.answer>div{overflow:hidden}
+.answer p{padding-top:clamp(32px,4vw,64px);max-width:26em;font-size:clamp(20px,2vw,30px);line-height:1.35}
+.answer small{display:block;margin-top:14px;font-size:17px;color:#555}
+
+/* landing */
+.home{min-height:118svh;background:var(--k);padding:0 var(--pad) clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(24px,5vw,88px);align-items:end}
+.home .stand{position:sticky;bottom:clamp(40px,6vw,80px);align-self:end;padding-top:12svh}
+.home .stand svg{width:min(100%,60svh);aspect-ratio:1/1.12;overflow:visible;margin:0 auto}
+.home h2{font-size:clamp(62px,10vw,170px)}
+.sign{margin:clamp(28px,4vw,56px) 0;font-size:clamp(19px,1.7vw,26px);max-width:24em}
+.sign b{font-weight:600;border-bottom:2px solid var(--o)}
+.col{color:#b9b9b9;font-size:16px;max-width:36em}
+.col p+p{margin-top:12px}
+.more{margin-top:clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:600}
+.more a{text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--o)}
+.more a:hover{color:var(--o)}
+
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#111;color:#fff}
+dialog .pan{width:100%;height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+dialog img{max-width:none;margin:0 auto}
+dialog button{position:fixed;right:16px;bottom:16px;background:var(--o);color:#111;font-weight:600;padding:14px 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:860px){
+  h1{font-size:min(22.4vw,21svh)}
+  .fig{height:min(50svh,100vw);right:-9vw;bottom:clamp(84px,13svh,120px)}
+  .nums b{font-size:min(33vw,190px)}
+  .own{max-width:none;flex-direction:column;align-items:flex-start}
+  .own .btn{order:2}
+  .object{grid-template-columns:minmax(0,1fr);padding:0 0 64px}
+  .object img{min-height:0;aspect-ratio:1/1.02;object-position:50% 50%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+  .object .t{padding:0 var(--pad)}
+  dl.facts div{grid-template-columns:6em minmax(0,1fr)}
+  .stage{aspect-ratio:1/1;max-width:min(100%,74svh)}
+  .one .half.l,.one .half.r{width:100%}
+  .chap{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
+  .ana .g{grid-template-columns:minmax(0,1fr)}
+  .home{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:72px}
+  .home .stand{position:static;padding-top:0}
+  .home .stand svg{width:min(78vw,46svh)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img,.answer,.chap svg{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="cover" id="top">
+  <div class="in">
+    <p class="sub">A user manual for life without gravity</p>
+    <h1><span>How to be</span><span>human in</span><span>space</span></h1>
+    <div class="fig" id="fig" title="Give him a spin"><svg viewBox="-210 -210 420 420" aria-hidden="true"></svg></div>
+    <div class="own"><label>Property of <input id="who" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Your name"></label><a class="btn" href="#read">Read all 76 pages</a></div>
+  </div>
+  <div class="haz"></div>
+</section>
+
+<section class="object">
+  <img src="img/book-pair.webp" width="1400" height="1440" alt="Two copies of the book, one standing and one lying flat with orange page edges, in front of a dark planet">
+  <div class="t">
+    <h2>A manual for life without gravity</h2>
+    <dl class="facts">
+      <div><dt>The idea</dt><dd>Sleeping, washing, eating and exercising in space, explained as numbered steps.</dd></div>
+      <div><dt>The book</dt><dd>76 pages in nine chapters, from lift-off to Mars. Written and designed by Mansi More.</dd></div>
+      <div><dt>The look</dt><dd>Big numbers, simple pictograms, and orange, black and white throughout.</dd></div>
+    </dl>
+    <p class="note">Book shown as a mockup.</p>
+  </div>
+</section>
+
+<section class="reader" id="read">
+  <div class="top"><h2>Read the book</h2><p>Turn the pages with the arrows, your keyboard or a swipe. Tap a page to read it up close.</p></div>
+  <div class="stage" id="stage" role="group" aria-label="Book pages"><div class="half l" id="L"></div><div class="half r" id="R"></div></div>
+  <div class="bar"><p class="where" id="where" aria-live="polite"></p>
+    <div class="nav"><button id="prev" aria-label="Previous page"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3"><path d="M14 3 6 11l8 8"/></svg></button><button id="next" aria-label="Next page"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3"><path d="m8 3 8 8-8 8"/></svg></button></div></div>
+  <ul class="chap" id="chap" aria-label="Chapters"></ul>
+</section>
+
+<section class="ana">
+  <h2>How a spread works</h2>
+  <div class="g">
+    <div class="frame"><img id="anaI" src="img/anatomy.webp" width="4000" height="2000" loading="lazy" alt="The spread called Tears don't fall: numbered steps on the left page, a large drawing of an eye with an orange tear on the right"></div>
+    <ul class="parts" id="parts">
+      <li><button type="button" aria-pressed="false" data-r=".02 .04 .27 .3"><b>The headline</b><span>Says the surprising part first.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-r=".29 .02 .49 .34"><b>The number</b><span>One figure to remember.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-r=".015 .33 .26 .57"><b>The steps</b><span>What to do, in order.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-r=".01 .72 .48 1"><b>Mars check</b><span>Why it matters on a longer trip.</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="nums">
+  <h2>One number per spread</h2>
+  <p class="lead">Pick one and the book opens at that page.</p>
+  <ul id="nums"></ul>
+</section>
+
+<section class="verdict">
+  <h2>Are humans ready for Mars?</h2>
+  <div class="tick" id="tick">
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m7 21 9 9L34 9"/></svg>Ready</button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m7 21 9 9L34 9"/></svg>Not yet</button>
+  </div>
+  <div class="answer" id="answer" aria-live="polite"><div><p><span id="ansT"></span><small>From page 73 of the book</small></p></div></div>
+</section>
+
+<section class="home" id="home">
+  <div class="stand"><svg id="standS" viewBox="-190 -210 380 425" aria-hidden="true"></svg></div>
+  <div>
+    <h2>Welcome back.</h2>
+    <p class="sign">I have read this manual.<br>Signed, <b id="sig">the reader</b></p>
+    <div class="col">
+      <p>How to Be Human in Space is written and designed by Mansi More. 250 x 250 mm, 76 pages, set in Barlow, Barlow Condensed and IBM Plex Mono.</p>
+      <p>Photographs courtesy of NASA unless noted. Full credits are on page 76.</p>
+    </div>
+    <p class="more"><a href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a><a href="../halide/">HALIDE</a><a href="../pannacea/">Pannacea</a><a href="../">All projects</a></p>
+  </div>
+</section>
+</main>
+<dialog id="zoom" aria-label="Page close up"><div class="pan"><img alt=""></div><button type="button">Close</button></dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+
+/* the figure: two poses, both measured from the book. 0 floats (cover), 1 stands (page 76) */
+const F={a:[-84,-80],b:[84,-50],c:[-61,157],d:[54,141]},G={a:[-34,57],b:[34,57],c:[-23,172],d:[23,172]};
+function figure(svg){
+  svg.innerHTML='<g fill="none" stroke="#fff" stroke-linecap="round"><circle cy="-111" r="30.6" fill="#fff" stroke="none"/><path d="M0-49.700V49.700" stroke-width="53.6"/><path class="a" stroke-width="30.600"/><path class="b" stroke-width="30.600"/><path class="c" stroke-width="34.400"/><path class="d" stroke-width="34.400"/></g>';
+  const g=svg.firstChild,q=k=>g.querySelector('.'+k),P={a:q('a'),b:q('b'),c:q('c'),d:q('d')};
+  return(t,ang,x,y,w=0)=>{for(const k in P){const s=k<'c'?-42:49.7,o=(k==='a'||k==='d'?1:-1)*w*(1-t);P[k].setAttribute('d',`M0 ${s}L${mix(F[k][0],G[k][0],t)+o*6} ${mix(F[k][1],G[k][1],t)+o*9}`)}g.setAttribute('transform',`translate(${x} ${y}) rotate(${ang})`)};
+}
+const hero=figure($('#fig svg'));let ang=180,vel=calm?0:.05,held=0,last=0,seen=true;
+hero(0,ang,0,0);
+const fig=$('#fig'),at=e=>{const r=fig.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+fig.addEventListener('pointerdown',e=>{held=1;last=at(e);vel=0;fig.setPointerCapture(e.pointerId)});
+fig.addEventListener('pointermove',e=>{if(!held)return;let d=at(e)-last;if(d>180)d-=360;if(d<-180)d+=360;last=at(e);ang+=d;vel=clamp(vel*.6+d*.4,-9,9);if(calm)hero(0,ang,0,0)});
+['pointerup','pointercancel'].forEach(n=>fig.addEventListener(n,()=>{held=0}));
+new IntersectionObserver(e=>{const s=e[0].isIntersecting;if(s&&!seen){seen=s;loop()}seen=s}).observe(fig);
+function loop(){if(!seen||calm)return;const n=performance.now()/1000;
+  if(!held){ang+=vel;vel*=.994;if(Math.abs(vel)<.05){const off=((ang-180)%360+540)%360-180;vel=clamp(vel-off*.00004,-.05,.05)}}
+  hero(0,ang,Math.sin(n*.5)*9,Math.cos(n*.37)*11,Math.sin(n*.9));requestAnimationFrame(loop)}
+loop();
+const stand=figure($('#standS'));
+$('#standS').insertAdjacentHTML('beforeend','<path d="M-120 195H120" stroke="#F05A1E" stroke-width="11.500"/>');
+function land(){const r=$('#home').getBoundingClientRect(),h=innerHeight,small=innerWidth<861,s=$('#standS').getBoundingClientRect();
+  let k=small?clamp((h*1.02-s.top)/(h*.75),0,1):clamp((h-r.top)/(Math.min(r.height,h*1.18)),0,1);k=calm?1:k*k*(3-2*k);
+  stand(k,180*(1-k),0,mix(-46,0,k))}
+let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;land()})},{passive:true});addEventListener('resize',land);land();
+
+/* the name on the cover signs the last page */
+const who=$('#who');who.oninput=()=>$('#sig').textContent=who.value.trim()||'the reader';
+
+/* reader. p is a page, 1 to 76. even pages sit on the left */
+const N=76,L=$('#L'),R=$('#R'),stage=$('#stage'),src=s=>`url(img/s${String(s).padStart(2,'0')}.webp)`,sp=p=>Math.floor(p/2)+1;
+let p=1,one=false,leaf=null;
+const set=(el,s,side)=>{el.classList.toggle('none',(s===1&&side==='l')||(s===39&&side==='r'));el.style.backgroundImage=src(s)};
+function warm(s){[s-1,s+1,s+2].forEach(i=>{if(i>0&&i<40)new Image().src=`img/s${String(i).padStart(2,'0')}.webp`})}
+const CH=[['Lift-off',7],['Eating',15],['Sleeping',23],['Washing up',31],['Toilet and water',37],['Your body',43],['The mind',55],['Coming home',61],['Mars',67]];
+function label(){const s=sp(p),c=CH.filter(c=>c[1]-1<=p).pop();
+  const pg=one?(p===1?'Cover':`Page ${p} of ${N}`):s===1?'Cover':s===39?'Page 76, the end':`Pages ${s*2-2} and ${s*2-1} of ${N}`;
+  $('#where').textContent=pg;$('#prev').disabled=p<=1;$('#next').disabled=one?p>=N:s>=39;
+  $$('#chap button').forEach((b,i)=>b.setAttribute('aria-current',!!c&&c===CH[i]))}
+function draw(){const s=sp(p);if(one){const left=p%2===0;L.style.display=left?'':'none';R.style.display=left?'none':'';set(left?L:R,s,left?'l':'r')}
+  else{L.style.display=R.style.display='';set(L,s,'l');set(R,s,'r')}label();warm(s)}
+function done(){if(leaf){leaf.remove();leaf=null;draw()}}
+function go(np){np=clamp(np,1,N);done();const a=sp(p),b=sp(np);if(np===p)return;
+  if(one||a===b||calm){p=np;draw();if(!calm)stage.animate([{opacity:.25},{opacity:1}],{duration:220});return}
+  const fwd=b>a;p=np;leaf=document.createElement('div');leaf.className='leaf';
+  const f=document.createElement('div'),k=document.createElement('div');f.className='half r';k.className='half l back';leaf.append(f,k);
+  set(f,fwd?a:b,'r');set(k,fwd?b:a,'l');
+  if(fwd)set(R,b,'r');else set(L,b,'l');
+  stage.append(leaf);label();warm(b);const me=leaf;
+  leaf.animate([{transform:`rotateY(${fwd?0:-180}deg)`},{transform:`rotateY(${fwd?-180:0}deg)`}],{duration:720,easing:'cubic-bezier(.45,.05,.2,1)',fill:'forwards'}).onfinish=()=>{if(leaf===me)done()}}
+const step=d=>one?go(p+d):go(d>0?sp(p)*2:Math.max(1,sp(p)*2-4));
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||$('#zoom').open)return;const r=stage.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)return;
+  if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let sx=null,sy=0;stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){step(dx<0?1:-1);return}
+  if(Math.abs(dx)+Math.abs(dy)<8)zoom(e)});
+stage.addEventListener('pointercancel',()=>sx=null);
+function zoom(e){const r=stage.getBoundingClientRect(),d=$('#zoom'),im=d.querySelector('img'),pan=d.querySelector('.pan'),s=sp(p);
+  let fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;if(one)fx=(p%2?.5:0)+fx/2;
+  im.alt=$('#where').textContent;im.width=2000;im.height=1000;im.src=`img/s${String(s).padStart(2,'0')}.webp`;
+  const w=innerWidth<861?1720:Math.max(2000,innerWidth*1.35);im.style.width=w+'px';im.style.height=w/2+'px';d.showModal();document.documentElement.style.overflow='hidden';
+  pan.scrollLeft=fx*w-innerWidth/2;pan.scrollTop=fy*w/2-innerHeight/2}
+$('#zoom button').onclick=()=>$('#zoom').close();$('#zoom').onclose=()=>document.documentElement.style.overflow='';
+const mq=matchMedia('(max-width:860px)'),mode=()=>{done();one=mq.matches;stage.classList.toggle('one',one);draw()};mq.onchange=mode;
+
+const PI=[["var(--o)","<path d=\"M59.5 32.5L59.5 64.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"19.7\" stroke-linecap=\"round\"/><path d=\"M59.5 57.9L46.8 75.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M59.5 57.9L72.2 75.4\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M59.5 77.3L59.5 90\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10.2\" stroke-linecap=\"round\"/><path d=\"M52.8 79.8L50.9 86.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.7\" stroke-linecap=\"round\"/><path d=\"M66.2 79.8L68.1 86.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.7\" stroke-linecap=\"round\"/>"],["#111","<path d=\"M43.6 34.1L43.6 84.9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M37.3 34.1L37.3 48.1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.7\" stroke-linecap=\"round\"/><path d=\"M50 34.1L50 48.1\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.7\" stroke-linecap=\"round\"/><path d=\"M37.3 49.3L50 49.3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.7\" stroke-linecap=\"round\"/><path d=\"M75.4 53.2L75.4 84.9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M83.6 42.4C83.6 36.1 79.9 30.9 75.4 30.9C70.8 30.9 67.1 36.1 67.1 42.4C67.1 48.7 70.8 53.8 75.4 53.8C79.9 53.8 83.6 48.7 83.6 42.4\" fill=\"#fff\"/><path d=\"M64.3 32.8C64.3 30.6 62.4 28.7 60.1 28.7C57.9 28.7 56 30.6 56 32.8C56 35.1 57.9 37 60.1 37C62.4 37 64.3 35.1 64.3 32.8\" fill=\"var(--o)\"/>"],["var(--o)","<path d=\"M65.2 36C65.2 31.1 61.2 27.1 56.3 27.1C51.4 27.1 47.4 31.1 47.4 36C47.4 40.9 51.4 44.9 56.3 44.9C61.2 44.9 65.2 40.9 65.2 36\" fill=\"#111\"/><path d=\"M56.3 54.7L56.3 83.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"25.4\" stroke-linecap=\"round\"/><path d=\"M74.7 30.9L86.8 30.9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.1\" stroke-linecap=\"round\"/><path d=\"M86.8 30.9L74.7 43.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.1\" stroke-linecap=\"round\"/><path d=\"M74.7 43.6L86.8 43.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.1\" stroke-linecap=\"round\"/>"],["#111","<path d=\"M78.5 69C78.5 58.5 70 50 59.5 50C49 50 40.5 58.5 40.5 69C40.5 79.5 49 88.1 59.5 88.1C70 88.1 78.5 79.5 78.5 69\" fill=\"#fff\"/><path d=\"M59.5 44.3L59.5 59.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20.3\" stroke-linecap=\"round\"/><path d=\"M86.8 40.5C86.8 37.7 84.5 35.4 81.7 35.4C78.9 35.4 76.6 37.7 76.6 40.5C76.6 43.3 78.9 45.5 81.7 45.5C84.5 45.5 86.8 43.3 86.8 40.5\" fill=\"var(--o)\"/><path d=\"M42.1 48.1C42.1 46.1 40.5 44.6 38.6 44.6C36.6 44.6 35.1 46.1 35.1 48.1C35.1 50 36.6 51.6 38.6 51.6C40.5 51.6 42.1 50 42.1 48.1\" fill=\"var(--o)\"/><path d=\"M83.3 83.6C83.3 82 82 80.8 80.5 80.8C78.9 80.8 77.6 82 77.6 83.6C77.6 85.2 78.9 86.5 80.5 86.5C82 86.5 83.3 85.2 83.3 83.6\" fill=\"var(--o)\"/>"],["var(--o)","<path d=\"M37.3 53.8L56.3 53.8L56.3 32.8L37.3 32.8Z\" fill=\"none\" stroke=\"#111\" stroke-width=\"7\" stroke-linecap=\"butt\"/><path d=\"M37.3 59.5L81.7 59.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M37.3 59.5L48.7 77.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M81.7 59.5L70.3 77.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M48.7 77.3L70.3 77.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M59.5 77.3L59.5 88.1\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M46.8 90L72.2 90\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M59.5 63.9L59.5 73.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.8\" stroke-linecap=\"round\"/><path d=\"M59.5 73.5L63 69.7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.8\" stroke-linecap=\"round\"/><path d=\"M59.5 73.5L56 69.7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.8\" stroke-linecap=\"round\"/>"],["#111","<path d=\"M59.5 37.3C59.5 32 55.2 27.8 50 27.8C44.7 27.8 40.5 32 40.5 37.3C40.5 42.5 44.7 46.8 50 46.8C55.2 46.8 59.5 42.5 59.5 37.3\" fill=\"#fff\"/><path d=\"M50 50L50 70.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13.3\" stroke-linecap=\"round\"/><path d=\"M50 51.9L39.2 67.7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M50 51.9L60.8 67.7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M50 70.6L41.7 91.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.3\" stroke-linecap=\"round\"/><path d=\"M50 70.6L58.2 91.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.3\" stroke-linecap=\"round\"/><path d=\"M80.1 88.1L80.1 34.1\" fill=\"none\" stroke=\"var(--o)\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M80.1 34.1L74.5 40.1\" fill=\"none\" stroke=\"var(--o)\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M80.1 34.1L85.8 40.1\" fill=\"none\" stroke=\"var(--o)\" stroke-width=\"7\" stroke-linecap=\"round\"/>"],["var(--o)","<path d=\"M86.2 59.5C86.2 44.8 74.2 32.8 59.5 32.8C44.8 32.8 32.8 44.8 32.8 59.5C32.8 74.2 44.8 86.2 59.5 86.2C74.2 86.2 86.2 74.2 86.2 59.5\" fill=\"none\" stroke=\"#111\" stroke-width=\"8.3\" stroke-linecap=\"butt\"/><path d=\"M68.4 59.5C68.4 54.6 64.4 50.6 59.5 50.6C54.6 50.6 50.6 54.6 50.6 59.5C50.6 64.4 54.6 68.4 59.5 68.4C64.4 68.4 68.4 64.4 68.4 59.5\" fill=\"#fff\"/><path d=\"M83 40.5C83 38 81 36 78.5 36C76.1 36 74.1 38 74.1 40.5C74.1 42.9 76.1 44.9 78.5 44.9C81 44.9 83 42.9 83 40.5\" fill=\"#111\"/>"],["#111","<path d=\"M61.4 34.7C61.4 30.2 57.7 26.5 53.2 26.5C48.6 26.5 44.9 30.2 44.9 34.7C44.9 39.3 48.6 43 53.2 43C57.7 43 61.4 39.3 61.4 34.7\" fill=\"#fff\"/><path d=\"M53.2 48.7L53.2 69.3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13.3\" stroke-linecap=\"round\"/><path d=\"M53.2 50.6L42.4 66.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M53.2 50.6L63.9 66.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M53.2 69.3L44.9 90\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.9\" stroke-linecap=\"round\"/><path d=\"M53.2 69.3L61.4 90\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.9\" stroke-linecap=\"round\"/><path d=\"M30.9 92.5L88.1 92.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.3\" stroke-linecap=\"round\"/><path d=\"M81.7 30.9L81.7 69\" fill=\"none\" stroke=\"var(--o)\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M81.7 69L87.3 63\" fill=\"none\" stroke=\"var(--o)\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M81.7 69L76.1 63\" fill=\"none\" stroke=\"var(--o)\" stroke-width=\"7\" stroke-linecap=\"round\"/>"],["var(--o)","<path d=\"M86.8 59.5C86.8 44.4 74.6 32.2 59.5 32.2C44.4 32.2 32.2 44.4 32.2 59.5C32.2 74.6 44.4 86.8 59.5 86.8C74.6 86.8 86.8 74.6 86.8 59.5\" fill=\"#fff\"/><path d=\"M55.7 51.2C55.7 48.1 53.1 45.5 50 45.5C46.8 45.5 44.3 48.1 44.3 51.2C44.3 54.4 46.8 57 50 57C53.1 57 55.7 54.4 55.7 51.2\" fill=\"var(--o)\"/><path d=\"M75.1 66.5C75.1 64.2 73.2 62.4 70.9 62.4C68.6 62.4 66.8 64.2 66.8 66.5C66.8 68.8 68.6 70.6 70.9 70.6C73.2 70.6 75.1 68.8 75.1 66.5\" fill=\"var(--o)\"/><path d=\"M56 71.6C56 70 54.7 68.7 53.2 68.7C51.6 68.7 50.3 70 50.3 71.6C50.3 73.1 51.6 74.4 53.2 74.4C54.7 74.4 56 73.1 56 71.6\" fill=\"var(--o)\"/>"]];
+$('#chap').innerHTML=CH.map((c,i)=>`<li><button type="button" style="--bg:${PI[i][0]}"><svg viewBox="0 7 119 104" aria-hidden="true">${PI[i][1]}</svg><span>${i+1}. ${c[0]}</span></button></li>`).join('');
+$$('#chap button').forEach((b,i)=>b.onclick=()=>{go(CH[i][1]);const r=stage.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)stage.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})});
+mode();
+
+const NU=[['8.5','min','from lift-off to orbit on the Space Shuttle',8],['67%','','of first-time Shuttle flyers felt space sick',13],['33','days','to grow the first lettuce NASA astronauts ate in orbit',20],['16','','sunrises every 24 hours',26],['0','','tears that fall in microgravity',34],['98%','','of the station’s water is recovered',40],['3%','','taller: how much you can grow up there',46],['378','days','sealed inside a pretend Mars, on Earth',58],['286','days','in space, on a trip planned for about 8',65]];
+$('#nums').innerHTML=NU.map(n=>`<li><button type="button"><b>${n[0]}${n[1]?`<i>${n[1]}</i>`:''}</b><span>${n[2]}</span></button></li>`).join('');
+$$('#nums button').forEach((b,i)=>b.onclick=()=>{p=NU[i][3];done();draw();stage.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})});
+
+/* anatomy: zoom to one part of the spread */
+const im=$('#anaI'),parts=$$('#parts button');
+parts.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';parts.forEach(o=>o.setAttribute('aria-pressed',o===b&&on));
+  if(!on){im.style.transform='';return}
+  const [x0,y0,x1,y1]=b.dataset.r.split(' ').map(Number),k=Math.min(1/(x1-x0),1/(y1-y0),3.6),cx=(x0+x1)/2,cy=(y0+y1)/2,tx=clamp(.5-cx*k,1-k,0),ty=clamp(.5-cy*k,1-k,0);
+  im.style.transform=`translate(${tx*100}%,${ty*100}%) scale(${k})`});
+
+const T=$$('#tick button'),A=['You ticked ready. The book disagrees: a year in Earth’s safety net is a test flight; three years in deep space is a commitment with no exit.','The book agrees: a year in Earth’s safety net is a test flight; three years in deep space is a commitment with no exit.'];
+T.forEach((b,i)=>b.onclick=()=>{T.forEach(o=>o.setAttribute('aria-pressed',o===b));$('#ansT').textContent=A[i];$('#answer').classList.add('on')});
+})();
+</script>
+</body>
+</html>

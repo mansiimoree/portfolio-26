@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mansi More, graphic designer</title>
+<meta name="description" content="Mansi More is a graphic designer working in branding, packaging and editorial. Three projects: HALIDE, How to Be Human in Space and Pannacea.">
+<meta name="theme-color" content="#CDD1D6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mansi More, graphic designer">
+<meta property="og:description" content="Branding, packaging and editorial. Three projects, three worlds.">
+<meta property="og:image" content="https://mansiimoree.github.io/portfolio-26/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/mansi.webp" as="image">
+<style>
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(halide/fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(how-to-be-human-in-space/fonts/barlow-condensed-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(pannacea/fonts/fraunces-black-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--ink:#111;--o:#F05A1E;--g:#6A9A1F;--pad:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box;margin:0}
+html{background:#fff;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:450 clamp(17px,1.4vw,21px)/1.45 "Archivo",system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.open{position:relative;height:100svh;min-height:600px;max-height:1300px;overflow:hidden;isolation:isolate}
+.bands{position:absolute;inset:0;display:flex;z-index:-1}
+.bands a{flex:1 1 0;transition:flex-grow .7s cubic-bezier(.3,0,.1,1);position:relative;overflow:hidden}
+.bands .h{background:linear-gradient(100deg,#b7bdc4,#dcdfe3 34%,#c2c7ce 58%,#e6e8ec 78%,#b6bcc4)}
+.bands .s{background:var(--o)}
+.bands .p{background:linear-gradient(var(--g) 0 57%,#fff 57% calc(57% + 3px),#C9DC86 calc(57% + 3px))}
+.name{position:absolute;left:0;right:0;top:clamp(12px,2.6svh,34px);text-align:center;font-weight:820;font-stretch:88%;line-height:.8;letter-spacing:-.045em;font-size:min(19.4vw,46svh);white-space:nowrap;pointer-events:none}
+.me{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(80svh,122vw);width:auto;max-width:none;pointer-events:none}
+.who,.idx{position:absolute;bottom:clamp(18px,3.4svh,42px);font-size:clamp(18px,1.75vw,28px);line-height:1.25;font-weight:600}
+.who{left:var(--pad);width:min(26vw,17em)}
+.idx{right:var(--pad);list-style:none;padding:0;text-align:right;width:27vw}
+.idx a{text-decoration:none;display:inline-block;padding:3px 0;border-bottom:2px solid transparent}
+.idx a:hover{border-color:currentColor}
+@media (hover:hover){.bands a:hover{flex-grow:1.45}}
+
+.work{display:block;position:relative;text-decoration:none;min-height:min(92svh,64vw);overflow:hidden;color:var(--c);background:var(--b)}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,0,.1,1)}
+.work:hover img{transform:scale(1.025)}
+.work .t{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,3.4vw,52px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px}
+.work h2{line-height:.9}
+.work p{max-width:25em;margin-top:14px}
+.work .go{flex:none;font-weight:650;border-bottom:2px solid currentColor;padding-bottom:3px}
+.wh h2{font:650 clamp(48px,8.4vw,140px)/.9 "Anek Latin";font-stretch:125%;letter-spacing:.02em}
+.wh img{object-position:50% 40%}
+.ws h2{font:900 clamp(56px,9.6vw,164px)/.86 "Barlow Condensed";text-transform:uppercase;color:var(--o)}
+.ws img{left:auto;right:0;width:62%;object-position:50% 50%;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}
+.wp h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wp img{object-position:50% 46%}
+
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,120px);padding:clamp(64px,10vw,170px) var(--pad) clamp(48px,7vw,120px)}
+.about h2{font-weight:760;font-stretch:88%;font-size:clamp(34px,5.4vw,92px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.about dl div{padding:16px 0;border-top:2px solid var(--ink)}
+.about dt{font-weight:750}
+.bye{display:block;text-decoration:none;font-weight:820;font-stretch:78%;font-size:min(7.75vw,170px);letter-spacing:-.045em;line-height:1;padding:0 var(--pad);white-space:nowrap}
+.bye:hover{color:#C43F08}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:clamp(20px,3vw,44px) var(--pad) clamp(22px,3vw,40px)}
+.foot a{font-weight:650;text-underline-offset:5px}
+
+@media (max-width:760px){
+  .name{white-space:normal;font-size:min(35vw,25svh);text-align:left;padding-left:12px;line-height:.78}
+  .name span{display:block}.name span+span{text-align:right;padding-right:18px}
+  .me{height:min(57svh,146vw)}
+  .who{left:0;right:0;width:auto;bottom:66px;background:var(--ink);color:#fff;font-size:clamp(13.5px,3.75vw,17px);white-space:nowrap;padding:15px 8px 14px;border-bottom:1px solid #555;text-align:center}
+  .idx{left:0;right:0;width:auto;display:flex;bottom:0;text-align:center;font-size:15px;line-height:1.15}
+  .idx li{flex:1 1 0;display:grid;place-items:center;padding:16px 6px 18px;background:var(--ink);color:#fff;min-height:66px}
+  .idx li+li{border-left:1px solid #555}
+  .me{bottom:112px}
+  .work{min-height:0}
+  .work img{position:static;width:100%;height:auto;aspect-ratio:1/1.08}
+  .work .t{position:static;flex-direction:column;align-items:flex-start;padding:26px var(--pad) 44px}
+  .wh img{object-position:50% 30%}
+  .ws img{width:100%;-webkit-mask-image:none;mask-image:none;object-position:60% 50%}
+  .wp img{aspect-ratio:1.6}
+  .wp{--b:#C5D888!important}
+  .about{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="open">
+  <div class="bands"><a class="h" href="halide/" aria-label="HALIDE" tabindex="-1"></a><a class="s" href="how-to-be-human-in-space/" aria-label="How to Be Human in Space" tabindex="-1"></a><a class="p" href="pannacea/" aria-label="Pannacea" tabindex="-1"></a></div>
+  <h1 class="name"><span>Mansi</span> <span>More</span></h1>
+  <img class="me" src="img/mansi.webp" width="762" height="1200" alt="Black and white portrait of Mansi resting her chin on her hands, sunglasses in her hair">
+  <p class="who">Graphic designer. I make brands, packs and books.</p>
+  <ul class="idx"><li><a href="halide/">HALIDE</a></li><li><a href="how-to-be-human-in-space/">How to Be Human in Space</a></li><li><a href="pannacea/">Pannacea</a></li></ul>
+</section>
+
+<a class="work wh" href="halide/" style="--b:#0C0C0E;--c:#EFEDE8"><picture><source media="(max-width:760px)" srcset="halide/img/ring.webp"><img src="halide/img/pack.webp" width="1900" height="1258" alt="Silver ring in its matte black tube" loading="lazy"></picture><div class="t"><div><h2>HALIDE</h2><p>Silver rings with a word inside that slowly appears as you wear it. Branding and packaging.</p></div><span class="go">See HALIDE</span></div></a>
+<a class="work ws" href="how-to-be-human-in-space/" style="--b:#0D0E12;--c:#fff"><img src="img/space.webp" width="1620" height="1440" alt="The book standing on a black plinth in front of a planet" loading="lazy"><div class="t"><div><h2>How to be<br>human in<br>space</h2><p>A 76 page manual for life without gravity. Written, designed, and readable online from cover to cover.</p></div><span class="go">Read the book</span></div></a>
+<a class="work wp" href="pannacea/" style="--b:#6A9A1F;--c:#17301B"><img src="img/pannacea.webp" width="1600" height="1000" alt="The word pannacea half under water, with a tablet fizzing beneath it" loading="lazy"><div class="t"><div><h2>Pannacea</h2><p>Me, designed as a raw mango cooler. Sour first, sweet after. Personal branding and packaging.</p></div><span class="go">Drop a tablet</span></div></a>
+
+<section class="about">
+  <h2>I start with one idea from everyday life and test it until it can carry a name, a pack and a launch.</h2>
+  <dl>
+    <div><dt>Works in</dt><dd>Branding, packaging, editorial, advertising and UI/UX</dd></div>
+    <div><dt>Best at</dt><dd>Work that starts from scratch</dd></div>
+    <div><dt>Uses</dt><dd>Illustrator, Photoshop, Figma and Canva</dd></div>
+    <div><dt>Looking for</dt><dd>An internship in a studio or brand team</dd></div>
+  </dl>
+</section>
+<a class="bye" href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a>
+<footer class="foot"><span>© 2026 Mansi More</span><a href="https://mansiimoree.github.io/portfolio/">Earlier work</a></footer>
+</main>
+</body>
+</html>

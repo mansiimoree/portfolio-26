@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HALIDE, silver that develops. Branding and packaging by Mansi More</title>
+<meta name="description" content="Silver rings with a word or number inside that slowly appears as you wear it. Branding and packaging design by Mansi More.">
+<meta name="theme-color" content="#D5D8DC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HALIDE">
+<meta property="og:description" content="Silver rings with a word or number inside that slowly appears as you wear it. Branding and packaging by Mansi More.">
+<meta property="og:image" content="https://mansiimoree.github.io/portfolio-26/halide/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/martian.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anek Latin";src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(fonts/martian.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap}
+:root{--ink:#131210;--paper:#EFEDE8;--silver:#C9CDD2;--patina:#8F959C;--red:#F0503A;--soft:#A5A29B;--pad:clamp(20px,5vw,88px);--mono:"Martian Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{font:400 clamp(18px,1.45vw,22px)/1.5 "Anek Latin",system-ui,sans-serif;color:var(--paper);background:var(--ink);overflow-x:clip}
+img,svg,canvas{display:block}
+img{max-width:100%;height:auto}
+h2{font-weight:650;font-stretch:125%;font-size:clamp(32px,4.7vw,76px);line-height:1.04;letter-spacing:-.005em;text-wrap:balance}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+
+/* silver */
+.wear{height:320svh;position:relative;background:#D5D8DC}
+.plate{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;color:var(--ink)}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%}
+.plate .top,.plate .bot{position:absolute;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:24px}
+.plate .top{top:clamp(20px,3.6vw,48px);align-items:flex-start}
+.plate .bot{bottom:clamp(22px,3.6vw,48px);align-items:flex-end}
+.lock{display:flex;align-items:center;gap:.5em;font-size:clamp(24px,2.5vw,40px);font-weight:650;font-stretch:125%;letter-spacing:.06em;line-height:1}
+.lock svg{width:1.55em;height:1.55em}
+.day{text-align:right;max-width:13em}
+.day b{display:block;font-weight:650;font-stretch:125%;font-size:clamp(24px,2.5vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.day span{display:block;margin-top:.5em;line-height:1.3}
+.say{max-width:20em;font-size:clamp(19px,1.8vw,28px);line-height:1.3}
+.own{width:min(19em,44vw)}
+.own span{display:block;margin-bottom:4px}
+.own input{width:100%;background:none;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;font:500 16px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 0;outline:0}
+.own input:focus{border-color:var(--red);box-shadow:0 1.5px 0 var(--red)}
+.own input::placeholder{color:rgba(19,18,16,.62)}
+
+/* pack */
+.pack{position:relative;background:#0C0C0E;min-height:min(100svh,66vw);display:flex}
+.pack picture{position:absolute;inset:0}
+.pack img{width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.pack h2{position:relative;padding:clamp(40px,6vw,104px) var(--pad);max-width:11.5em}
+
+/* specs */
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,6vw,120px);padding:clamp(72px,10vw,176px) var(--pad);align-items:end}
+.spec img{width:100%}
+.spec dl{border-bottom:1px solid #38352f}
+.spec dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:clamp(18px,1.9vw,30px) 0;border-top:1px solid #38352f}
+.spec dt{font-weight:650}
+.spec dd{color:#D8D5CE}
+
+/* the mark, split across the whole screen */
+.mark{position:relative;height:100svh;min-height:520px;max-height:1100px;overflow:hidden;--s:50%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.mark>div{position:absolute;inset:0}
+.mark .a{background:var(--paper);color:var(--ink)}
+.mark .b{background:var(--ink);color:var(--paper);clip-path:inset(0 0 0 var(--s))}
+.mark svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(56svh,64vw);aspect-ratio:52.2/46}
+.mark p{position:absolute;bottom:clamp(24px,4vw,56px);max-width:17em;line-height:1.35}
+.mark .a p{left:var(--pad)}
+.mark .b p{right:var(--pad);text-align:right}
+
+/* the roll */
+.roll{padding:clamp(72px,10vw,176px) 0 clamp(56px,8vw,140px);background:var(--ink)}
+.roll .h{padding:0 var(--pad);display:flex;flex-wrap:wrap;gap:20px 80px;justify-content:space-between;align-items:end;margin-bottom:clamp(36px,5vw,80px)}
+.roll .h p{max-width:24em;color:#D8D5CE}
+.film{--d:clamp(9px,.9vw,14px);background:#1c1a17;padding:calc(var(--d)*3) 0;position:relative;overflow-x:auto;scrollbar-width:none}
+.film::-webkit-scrollbar{display:none}
+.film .in{position:relative;width:max(100%,1180px);padding:0 var(--pad)}
+.film ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(6px,.6vw,10px)}
+.film button{width:100%;aspect-ratio:3/4;background:#0d0c0b;border:0;cursor:pointer;font-weight:800;font-stretch:125%;font-size:clamp(28px,3vw,50px);color:#3d3a34;transition:background-color .5s,color .5s;display:grid;place-items:center}
+.film button:hover{color:var(--patina)}
+.film [aria-pressed=true]{background:linear-gradient(105deg,#b9bfc6,#dfe2e6 38%,#c3c8d0 58%,#e4e6ea 76%,#b3b9c1);color:var(--ink)}
+.perf{display:flex;justify-content:space-between;padding:calc(var(--d)*1.4) 0}
+.perf i{width:var(--d);height:var(--d);border-radius:50%;background:#57534b;transition:background-color .4s}
+.perf i.on{background:var(--red)}
+.band{margin:clamp(40px,6vw,96px) var(--pad) 0;color:var(--silver);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(12px,1.6vw,26px) 24px;align-items:end}
+.band .lock{font-size:clamp(20px,3.4vw,56px)}
+.band .m{font-family:var(--mono);font-size:clamp(12px,1.35vw,22px);letter-spacing:.06em;line-height:1.55;text-align:right}
+.band hr{grid-column:1/-1;border:0;border-top:2px solid var(--silver);width:100%;margin:0}
+.band .no{font-weight:800;font-stretch:125%;font-size:clamp(110px,21vw,350px);line-height:.72;letter-spacing:-.03em;padding-top:.08em}
+.band .no small{display:block;font:400 clamp(12px,1.35vw,22px)/1 var(--mono);letter-spacing:.06em;margin-bottom:1.1em}
+
+/* rounds */
+.rounds{padding:clamp(56px,8vw,140px) var(--pad) clamp(72px,10vw,176px)}
+.rounds h2{margin-bottom:clamp(32px,4.6vw,76px)}
+.rounds ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.7vw,28px)}
+.rounds figure,.rounds .p{aspect-ratio:4/5;background:#1d1b18;display:grid;place-items:center;overflow:hidden}
+.rounds .p svg{width:68%}
+.rounds .p img{width:100%;height:100%;object-fit:cover}
+.rounds b{display:block;font-weight:650;margin-top:16px;line-height:1.3}
+.rounds span{color:var(--soft)}
+
+/* palette and type */
+.kit{display:grid;grid-template-columns:52fr 17fr 16fr 14fr 1fr;height:clamp(200px,26vw,420px)}
+.kit div{padding:clamp(12px,1.6vw,28px);display:flex;align-items:flex-end;font-size:clamp(14px,1.3vw,20px);line-height:1.25;color:var(--ink)}
+.kit .i{background:#1d1b18;color:var(--paper)}
+.type{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,96px);padding:clamp(56px,8vw,140px) var(--pad)}
+.type .big{font-weight:650;font-stretch:125%;font-size:clamp(64px,11.5vw,190px);line-height:.9;letter-spacing:-.02em}
+.type .big.mo{font:400 clamp(46px,8.3vw,138px)/1.08 var(--mono);letter-spacing:-.02em}
+.type p{max-width:22em;margin-top:clamp(18px,2vw,32px)}
+
+/* close */
+.end{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#0f0f10;align-items:stretch}
+.end img{width:100%;height:100%;object-fit:cover;max-height:min(110svh,1200px)}
+.end>div{padding:clamp(48px,6vw,104px) var(--pad);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(28px,3.6vw,60px)}
+.end h2{font-size:clamp(38px,5vw,84px)}
+.end p{max-width:27em;color:#CFCCC5}
+.end nav{display:flex;flex-wrap:wrap;gap:12px 28px}
+.end nav a{text-underline-offset:6px;text-decoration-thickness:1px}
+.end nav a:hover{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:760px){
+  .plate .bot{flex-direction:column;align-items:flex-start;gap:20px}
+  .own{width:100%;max-width:21em}
+  .pack{min-height:0;display:block}.pack picture{position:static;display:block}.pack img{height:auto}
+  .pack h2{padding-bottom:28px}
+  .spec{grid-template-columns:minmax(0,1fr)}
+  .spec dl div{grid-template-columns:5.6em minmax(0,1fr)}
+  .mark svg{height:auto;width:72vw;top:45%}
+  .mark p{max-width:8.2em;font-size:17px}
+  .rounds ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
+  .kit{grid-template-columns:minmax(0,1fr);height:auto}
+  .kit div{min-height:84px}.kit .i{min-height:180px}.kit .r{min-height:10px;padding:0;height:10px}
+  .kit .r span{display:none}
+  .type,.end{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cl"><path d="M0 0H50V100H0z"/></clipPath><clipPath id="cr"><path d="M50 0H100V100H50z"/></clipPath>
+<symbol id="mk" viewBox="0 0 100 100"><path d="M0 0H50V100H0z" fill="currentColor"/><path d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="var(--in,#131210)" clip-path="url(#cl)"/><path d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="currentColor" clip-path="url(#cr)"/><path d="M1 1H99V99H1z" fill="none" stroke="currentColor" stroke-width="2"/></symbol></defs></svg>
+<main>
+<section class="wear" id="wear">
+  <div class="plate">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="top"><h1 class="lock"><svg style="--in:#dfe1e4" aria-hidden="true"><use href="#mk"/></svg>HALIDE</h1>
+      <p class="day"><b id="dn">Day 1</b><span id="ds">Barely there. Scroll to wear it.</span></p></div>
+    <div class="bot"><p class="say">Silver rings with a word or number inside that slowly appears as you wear it.</p>
+      <label class="own"><span>Engrave your own word</span><input id="w" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Your word"></label></div>
+  </div>
+</section>
+
+<section class="pack">
+  <h2>The pack is a roll of film</h2>
+  <picture><source media="(max-width:760px)" srcset="img/ring.webp"><img src="img/pack.webp" width="1900" height="1258" alt="An open matte black tube holding a silver ring engraved R01 F07, beside its lid with the HALIDE mark in silver foil"></picture>
+</section>
+
+<section class="spec">
+  <img src="img/cap.webp" width="858" height="1080" loading="lazy" alt="The soft touch black lid with the split square H in silver foil">
+  <dl>
+    <div><dt>The problem</dt><dd>Silver darkens with wear, so most brands coat it to stay shiny.</dd></div>
+    <div><dt>The idea</dt><dd>Use the darkening on purpose. The engraving starts almost invisible and appears as the silver ages.</dd></div>
+    <div><dt>The name</dt><dd>Silver halide is what makes photographic film work. The picture is there from the start, then it develops.</dd></div>
+    <div><dt>The tube</dt><dd>Soft-touch black, with a silver foil mark on the cap.</dd></div>
+    <div><dt>The band</dt><dd>A film-strip band with one red perforation.</dd></div>
+  </dl>
+</section>
+
+<section class="mark" id="mark" aria-label="The HALIDE mark: a square split into a light half and a dark half, with one H across the split">
+  <div class="a"><svg viewBox="23.9 27 52.2 46" aria-hidden="true"><path d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="currentColor"/></svg><p>A light half and a dark half, like the two steps of developing film.</p></div>
+  <div class="b"><svg viewBox="23.9 27 52.2 46" aria-hidden="true"><path d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="currentColor"/></svg><p>One H across the split. Drag it.</p></div>
+</section>
+
+<section class="roll">
+  <div class="h"><h2>Every ring is a frame on a roll</h2><p>Roll 01 is HALIDE’s first year. Twelve designs to a roll. Pick a frame and the label follows.</p></div>
+  <div class="film" id="film"><div class="in"><div class="perf" aria-hidden="true"></div><ol id="fr"></ol><div class="perf" aria-hidden="true"></div></div></div>
+  <div class="band" aria-live="polite">
+    <span class="lock"><svg aria-hidden="true"><use href="#mk"/></svg>HALIDE</span><span class="m">ROLL 01 / 12</span>
+    <hr>
+    <span class="no"><small>FRAME</small><span id="no">07</span></span><span class="m">925 STERLING<br><span id="wt">11.7 g</span></span>
+  </div>
+</section>
+
+<section class="rounds">
+  <h2>Less print, more black</h2>
+  <ul>
+    <li><div class="p"><svg viewBox="0 0 100 100" role="img" aria-label="First mark: an H that fades"><defs><linearGradient id="fd" gradientUnits="userSpaceOnUse" x1="27" x2="74"><stop offset=".25" stop-color="#EAEBEE"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient></defs><path d="M.4 .4H99.600V99.600H.4z" fill="#121211" stroke="#EAEBEE" stroke-width=".8"/><path transform="translate(50 50) scale(.88) translate(-50 -50)" d="M38.52 73H23.9V27H38.52ZM76.1 73H61.48V27H76.1ZM31.35 43.56H67.75V55.36H31.35Z" fill="url(#fd)"/></svg></div><b>Mark, first round</b><span>An H that fades from light to dark.</span></li>
+    <li><div class="p"><svg viewBox="0 0 100 100" role="img" aria-label="Final mark: a split square" style="color:#EFEDE8;--in:#1d1b18"><use href="#mk"/></svg></div><b>Mark, final</b><span>One square, split in two.</span></li>
+    <li><div class="p"><svg viewBox="0 0 300 420" role="img" aria-label="First pack: a film canister with a white label and a red edge"><defs><linearGradient id="g1"><stop stop-color="#191919"/><stop offset=".25" stop-color="#3c3c3c"/><stop offset=".62" stop-color="#151515"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient><linearGradient id="g2"><stop stop-color="#0a0a0a"/><stop offset=".22" stop-color="#2a2a2a"/><stop offset=".46" stop-color="#0e0e0e"/><stop offset="1" stop-color="#090909"/></linearGradient></defs><path d="M132 4h36v24h-36z" fill="#3a3a3a"/><rect y="22" width="300" height="38" rx="9" fill="url(#g1)"/><path d="M6 60h288v318H6z" fill="url(#g2)"/><path d="M6 110h288v216H6z" fill="#EFEDE8"/><path d="M6 110h288v7H6z" fill="#F0503A"/><rect y="378" width="300" height="38" rx="9" fill="url(#g1)"/><g fill="#131210"><text x="28" y="156" font-size="23" font-weight="650" style="font-stretch:125%" letter-spacing="1.400">HALIDE</text><g style="font-family:var(--mono)" font-size="14.500"><text x="28" y="194">FRAME 07</text><text x="28" y="219">925 · POSITIVE</text><text x="28" y="244">8.2 g</text><text x="28" y="269">HUID 7K2Q9A</text><text x="28" y="294">LATENT LINE: SEALED</text></g></g></svg></div><b>Pack, first round</b><span>White label with a red edge.</span></li>
+    <li><div class="p"><img src="img/ring.webp" width="1136" height="1596" loading="lazy" alt="Final pack: silver foil on black"></div><b>Pack, final</b><span>Silver foil on black.</span></li>
+  </ul>
+</section>
+
+<section class="kit" aria-label="Colours"><div class="i"><span>Ink</span></div><div style="background:var(--paper)"><span>Paper</span></div><div style="background:var(--silver)"><span>Silver</span></div><div style="background:var(--patina)"><span>Patina</span></div><div class="r" style="background:var(--red);padding:0"></div></section>
+<section class="type">
+  <div><p class="big">Aa 07</p><p>Anek Latin, set wide. Calm like the lettering on an old camera, and solid enough to engrave.</p></div>
+  <div><p class="big mo">R01·F07</p><p>Martian Mono, for the data along the edge of the film and for the engraving itself.</p></div>
+</section>
+
+<section class="end">
+  <img src="img/ring.webp" width="1136" height="1596" loading="lazy" alt="The ring sitting in its tube, engraving clearly readable">
+  <div>
+    <h2>Wear it.<br>Let it develop.</h2>
+    <p>Name, mark, packaging and system by Mansi More. Concept brand. The pack is shown as a mockup and the engraving is a sample.</p>
+    <nav aria-label="More"><a href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a><a href="../how-to-be-human-in-space/">How to Be Human in Space</a><a href="../pannacea/">Pannacea</a><a href="../">All projects</a></nav>
+  </div>
+</section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* ---------- the silver plate ---------- */
+const cv=$('#c'),wear=$('#wear'),inp=$('#w'),tx=document.createElement('canvas'),t2=tx.getContext('2d',{willReadFrequently:false});
+let W=0,H=0,D=0,px=.5,gx=.5,raf=0,dirty=true;
+const gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});
+let U={},ctx=null;
+const FS=`precision highp float;uniform vec2 R;uniform float D,L,Q;uniform sampler2D X;
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float g(float x,float w){x/=w;return exp(-x*x);}
+void main(){vec2 p=gl_FragCoord.xy;vec2 u=p/R;vec2 q=p/Q;
+ float b=n(vec2(q.x*.006,q.y*.95))*.45+n(vec2(q.x*.02+40.,q.y*.5))*.3+n(vec2(q.x*.05,q.y*1.9+7.))*.25-.5;
+ float s=u.x*max(1.,R.x/R.y*.62)/max(1.,R.x/R.y*.62)+u.y*.2;float o=(L-.5)*.42;
+ float l=.17*g(s-.38-o,.17)+.24*g(s-.93-o*1.3,.13)-.13*g(s-.66-o,.16)-.12*g(s+.02-o*.6,.22);
+ float v=.795+l+b*.075;
+ float cloud=n(q*.006)*.6+n(q*.017+5.)*.4;
+ v*=mix(1.,.80-.10*cloud,D*D);
+ vec3 c=v*mix(vec3(.985,1.,1.028),vec3(1.022,.995,.955),D);
+ vec2 e=vec2(0.,1.3*Q/R.y);vec2 w=vec2(u.x,1.-u.y);
+ float a=texture2D(X,w).r;float bev=texture2D(X,w-e).r-texture2D(X,w+e).r;
+ float grow=clamp(D*1.55-(n(q*.013+2.)*.7+n(q*.06)*.3)*.55,0.,1.);
+ float ink=a*mix(.055,.955,grow*grow*(3.-2.*grow));
+ c=mix(c,vec3(.072,.069,.063)+b*.02,ink);
+ c+=bev*mix(.085,.05,D);
+ gl_FragColor=vec4(c,1.);}`;
+if(gl){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+  'RDLQX'.split('').forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,...a));
+}else ctx=cv.getContext('2d');
+let Q=1;
+function words(){const v=inp.value.trim().toUpperCase();if(v)return innerWidth<innerHeight&&v.includes(' ')?v.split(/\s+/):[v];return innerWidth<innerHeight?['WEAR IT.','LET IT','DEVELOP.']:['WEAR IT.','LET IT DEVELOP.']}
+function text(){ /* one line of data, spaced letter by letter so every browser matches */
+  tx.width=W;tx.height=H;t2.fillStyle='#000';t2.fillRect(0,0,W,H);const li=words(),n=Math.max(...li.map(l=>l.length));
+  t2.font='500 100px "Martian Mono"';const adv=t2.measureText('M').width/100*1.1;
+  const sz=Math.min(W*(innerWidth<innerHeight?.88:.84)/(n*adv),H*.46/(li.length*1.28),H*.3);
+  t2.font=`500 ${sz}px "Martian Mono"`;t2.fillStyle='#fff';t2.textBaseline='alphabetic';t2.textAlign='center';
+  const cap=sz*.76,lh=sz*1.28,top=H*(innerWidth<innerHeight?.445:.5)-((li.length-1)*lh+cap)/2+cap;
+  li.forEach((l,i)=>[...l].forEach((c,j)=>t2.fillText(c,W/2+(j-(l.length-1)/2)*adv*sz,top+i*lh)));
+  if(gl)gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,tx)}
+function size(){Q=Math.min(devicePixelRatio||1,innerWidth<760?2:1.6);const r=cv.getBoundingClientRect();W=cv.width=Math.round(r.width*Q);H=cv.height=Math.round(r.height*Q);if(gl)gl.viewport(0,0,W,H);text();ask()}
+function draw(){raf=0;const r=wear.getBoundingClientRect(),room=r.height-innerHeight;if(r.bottom<0)return;
+  D=clamp(-r.top/(room*.94),0,1);gx+=(px-gx)*.12;
+  const d=Math.round(1+89*D);$('#dn').textContent='Day '+d;const s=d<8?'Barely there. Scroll to wear it.':d<25?'Barely there.':d<70?'The engraved lines darken.':'Clear at arm’s length.';if($('#ds').textContent!==s)$('#ds').textContent=s;
+  if(gl){gl.uniform2f(U.R,W,H);gl.uniform1f(U.D,D);gl.uniform1f(U.L,gx+D*.55);gl.uniform1f(U.Q,Q);gl.drawArrays(gl.TRIANGLES,0,3)}
+  else{const g=ctx.createLinearGradient(0,0,W,H*.3);[['#b9bfc6',0],['#dfe2e6',.38],['#c3c8d0',.6],['#e4e6ea',.82],['#b3b9c1',1]].forEach(a=>g.addColorStop(a[1],a[0]));ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.08+.9*D;const k=document.createElement('canvas');k.width=W;k.height=H;const kc=k.getContext('2d');kc.filter='invert(1)';kc.drawImage(tx,0,0);ctx.drawImage(k,0,0)}
+  if(Math.abs(px-gx)>.002)ask()}
+function ask(){if(!raf)raf=requestAnimationFrame(draw)}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',size);
+if(matchMedia('(hover:hover)').matches)wear.addEventListener('pointermove',e=>{px=e.clientX/innerWidth;ask()});
+inp.oninput=()=>{text();ask()};
+size();document.fonts.load('500 40px "Martian Mono"').then(size);
+
+/* ---------- the mark: the split follows your hand ---------- */
+const mk=$('#mark');let s=50,to=50,mr=0,down=false;
+const mv=()=>{mr=0;s+=(to-s)*.16;mk.style.setProperty('--s',s.toFixed(2)+'%');if(Math.abs(to-s)>.05)mr=requestAnimationFrame(mv)},go=v=>{to=v;if(!mr)mr=requestAnimationFrame(mv)};
+const pos=e=>clamp(e.clientX/innerWidth*100,4,96);
+mk.addEventListener('pointerdown',e=>{down=true;mk.setPointerCapture(e.pointerId);go(pos(e))});
+mk.addEventListener('pointermove',e=>{if(down)go(pos(e))});
+['pointerup','pointercancel'].forEach(n=>mk.addEventListener(n,()=>{down=false;go(50)}));
+
+/* ---------- the roll ---------- */
+const P=37;document.querySelectorAll('.perf').forEach(p=>p.innerHTML='<i></i>'.repeat(P));
+$('#fr').innerHTML=Array.from({length:12},(_,i)=>`<li><button type="button" aria-label="Frame ${i+1}">${String(i+1).padStart(2,'0')}</button></li>`).join('');
+const B=[...document.querySelectorAll('#fr button')];
+function pick(i){B.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.querySelectorAll('.perf').forEach((p,k)=>[...p.children].forEach((d,j)=>d.classList.toggle('on',k===1&&j===1+i*3)));
+  $('#no').textContent=String(i+1).padStart(2,'0');$('#wt').style.visibility=i===6?'':'hidden'}
+B.forEach((b,i)=>b.onclick=()=>pick(i));pick(6);
+const fm=$('#film');fm.scrollLeft=(fm.scrollWidth-fm.clientWidth)*.55;
+})();
+</script>
+</body>
+</html>
