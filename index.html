@@ -39,7 +39,7 @@ a{color:inherit}
 .shd{opacity:.85;transform:translate3d(calc(1.6cqw - var(--x)*2.6cqw),1.8cqw,-9cqw) scale(1.07)}
 .mast{position:absolute;left:0;right:0;top:4.6cqw;margin:0;text-align:center;font-family:"Bodoni Moda",serif;font-weight:640;color:var(--y);line-height:.72;transform:translateZ(-12cqw) scale(1.035)}
 .mast b{display:block;font-weight:inherit;font-size:32.6cqw;letter-spacing:-.03em;margin-left:-.03em;white-space:nowrap;--d:#9C680A;text-shadow:calc(var(--x)*0.16cqw) 0.11cqw 0 var(--d),calc(var(--x)*0.32cqw) 0.22cqw 0 var(--d),calc(var(--x)*0.48cqw) 0.33cqw 0 var(--d),calc(var(--x)*0.64cqw) 0.44cqw 0 var(--d),calc(var(--x)*0.80cqw) 0.55cqw 0 var(--d)}
-.fade{position:absolute;inset:50% -10% -8%;background:linear-gradient(transparent,rgba(0,0,0,.55) 50%,rgba(0,0,0,.9));transform:translateZ(9cqw);pointer-events:none}
+.fade{position:absolute;inset:66% -10% -8%;background:linear-gradient(transparent,rgba(0,0,0,.42) 45%,rgba(0,0,0,.86));transform:translateZ(9cqw);pointer-events:none}
 .lines{position:absolute;inset:0;padding:0 5cqw 4.8cqw;z-index:3;transform:translate3d(calc(var(--x)*.9cqw),0,0);pointer-events:none}.lines a{pointer-events:auto}
 .back{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,52px);background:var(--y);color:#13283d}
 .back .big{font-family:"Bodoni Moda",serif;font-weight:560;font-size:min(4.95vw,11svh);line-height:1.02;letter-spacing:-.035em}
@@ -52,13 +52,9 @@ a{color:inherit}
 .spine{position:relative;z-index:2;background:#1C5C94;display:flex;align-items:center;justify-content:space-between;writing-mode:vertical-rl;padding:clamp(24px,3vw,52px) 0;font-weight:640;font-size:clamp(13px,1.05vw,17px);box-shadow:inset 5px 0 8px -4px rgba(0,0,0,.35),inset -5px 0 8px -4px rgba(0,0,0,.35)}
 .mast .f{position:absolute;z-index:2;left:5.4cqw;top:-.4cqw;font-family:"Archivo";font-weight:700;font-size:6.6cqw;letter-spacing:-.03em;line-height:1;color:#fff}
 .mast b{padding-top:6.6cqw}
-.lines{display:flex;justify-content:space-between;align-items:flex-end;gap:5cqw}
-.lines .lead,.lines a b{text-shadow:0 .3cqw .9cqw rgba(0,0,0,.6)}
-.lines .lead{font-family:"Bodoni Moda",serif;font-weight:560;font-size:11.6cqw;line-height:.95;letter-spacing:-.035em}
-.lines ul{list-style:none;padding:0;margin:0;text-align:right;display:grid;gap:2.2cqw}
-.lines a{display:block;text-decoration:none;font-weight:480;font-size:max(2.9cqw,14px);line-height:1.25;white-space:nowrap}
-.lines a b{display:block;font-weight:760;font-size:1.2em;letter-spacing:0;word-spacing:.05em;color:var(--y)}
-.lines a:hover b,.lines a:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.lines{display:flex;justify-content:space-between;align-items:baseline;align-content:end;flex-wrap:wrap;gap:0 5cqw}
+.lines .lead{font-family:"Bodoni Moda",serif;font-weight:540;font-size:7.4cqw;line-height:1;letter-spacing:-.02em}
+.lines .yr{font-weight:520;font-size:max(3.2cqw,13px);line-height:1}
 @media (max-height:600px) and (min-aspect-ratio:1/1){.bot{display:none}.open{min-height:350px}.toc a{font-size:16px;padding:7px 0}}
 @media (prefers-reduced-motion:no-preference){.mast b{animation:rise 1.1s .15s cubic-bezier(.16,.8,.2,1) both}.mast .f{animation:come .6s .8s both}}
 @keyframes rise{from{transform:translateY(62%);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
@@ -120,16 +116,12 @@ a{color:inherit}
     <div class="scene">
     <h1 class="mast"><span class="f">Mansi</span> <b>MORE</b></h1>
     <img class="shd" src="img/cover-shadow.webp" width="300" height="432" alt="">
-    <img class="fig" src="img/cover-figure-3.webp" width="1194" height="1720" alt="Mansi in a blue and white kurta, taking a mirror photo">
+    <img class="fig" src="img/cover-figure-4.webp" width="1194" height="1720" alt="Mansi in a blue and white kurta, taking a mirror photo">
     <i class="fade" aria-hidden="true"></i>
     </div>
     <div class="lines">
-      <p class="lead">Graphic<br>designer</p>
-      <ul>
-        <li><a href="halide/"><b>HALIDE</b> Silver rings</a></li>
-        <li><a href="how-to-be-human-in-space/"><b>How to Be Human<br>in Space</b> A 76 page manual</a></li>
-        <li><a href="pannacea/"><b>Pannacea</b> A raw mango cooler</a></li>
-      </ul>
+      <p class="lead">Graphic designer</p>
+      <p class="yr">Portfolio 2026</p>
     </div>
   </div>
 </section>
