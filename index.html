@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mansi More, graphic designer</title>
 <meta name="description" content="Mansi More is a graphic designer working in branding, packaging and editorial. Three projects: HALIDE, How to Be Human in Space and Pannacea.">
-<meta name="theme-color" content="#CDD1D6">
+<meta name="theme-color" content="#EDEFF1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mansi More, graphic designer">
 <meta property="og:description" content="Branding, packaging and editorial. Three projects, three worlds.">
@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/mansi.webp" as="image">
+<link rel="preload" href="img/me-calm.webp" as="image">
 <style>
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(halide/fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
@@ -27,20 +27,30 @@ img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
-.open{position:relative;height:100svh;min-height:600px;max-height:1300px;overflow:hidden;isolation:isolate}
-.bands{position:absolute;inset:0;display:flex;z-index:-1}
-.bands a{flex:1 1 0;transition:flex-grow .7s cubic-bezier(.3,0,.1,1);position:relative;overflow:hidden}
-.bands .h{background:linear-gradient(100deg,#b7bdc4,#dcdfe3 34%,#c2c7ce 58%,#e6e8ec 78%,#b6bcc4)}
-.bands .s{background:var(--o)}
-.bands .p{background:linear-gradient(var(--g) 0 57%,#fff 57% calc(57% + 3px),#C9DC86 calc(57% + 3px))}
-.name{position:absolute;left:0;right:0;top:clamp(12px,2.6svh,34px);text-align:center;font-weight:820;font-stretch:88%;line-height:.8;letter-spacing:-.045em;font-size:min(19.4vw,46svh);white-space:nowrap;pointer-events:none}
-.me{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(80svh,122vw);width:auto;max-width:none;pointer-events:none}
-.who,.idx{position:absolute;bottom:clamp(18px,3.4svh,42px);font-size:clamp(18px,1.75vw,28px);line-height:1.25;font-weight:600}
-.who{left:var(--pad);width:min(26vw,17em)}
-.idx{right:var(--pad);list-style:none;padding:0;text-align:right;width:27vw}
-.idx a{text-decoration:none;display:inline-block;padding:3px 0;border-bottom:2px solid transparent}
-.idx a:hover{border-color:currentColor}
-@media (hover:hover){.bands a:hover{flex-grow:1.45}}
+/* ---------- opening: a slatted billboard ---------- */
+.open{--bg:#EDEFF1;--bw:47vw;position:relative;height:100svh;min-height:440px;max-height:1300px;overflow:hidden;background:var(--bg);transition:background-color 1.1s;display:flex;flex-direction:column;padding:clamp(22px,3vw,48px) calc(var(--bw) + clamp(24px,3.4vw,60px)) 0 var(--pad)}
+.board{position:absolute;top:0;right:0;bottom:0;width:var(--bw);overflow:hidden;background:#15161a;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.board canvas,.board .still,.board video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board .still{opacity:0;transition:opacity .7s}.board .still.on{opacity:1}
+.board::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(10,11,13,.5) 52%,rgba(10,11,13,.84));pointer-events:none}
+.vid{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0}
+.lead{font-weight:500;font-stretch:100%;font-size:clamp(26px,2.75vw,46px);line-height:1.14;letter-spacing:-.028em;max-width:13.5em;text-wrap:balance}
+.idx{list-style:none;padding:0;margin-top:auto;margin-bottom:calc(var(--nh,18vw) + clamp(48px,7.6svh,92px));max-width:620px}
+.idx li{border-top:1px solid rgba(17,17,17,.22)}
+.idx li:last-child{border-bottom:1px solid rgba(17,17,17,.22)}
+.idx a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(11px,1.6svh,17px) 0;text-decoration:none;font-weight:600;font-size:clamp(18px,1.55vw,25px);letter-spacing:-.015em;line-height:1.2;position:relative}
+.idx a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--k);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,0,.1,1)}
+.idx li.on a::before,.idx a:hover::before,.idx a:focus-visible::before{transform:scaleX(1)}
+.idx span{font-weight:450;font-size:.8em;letter-spacing:0;color:#5b5f66;white-space:nowrap}
+.name{position:absolute;right:var(--pad);bottom:clamp(14px,2.6svh,34px);margin:0;white-space:nowrap;font-weight:560;font-stretch:104%;line-height:.76;letter-spacing:-.062em;font-size:16.4vw;pointer-events:none;padding-bottom:.02em}
+.board .name{color:#fff;z-index:2;transition:color .5s .35s}.board::after{transition:opacity .6s .2s}
+.board.lit .name{color:#14301F}.board.lit::after{opacity:0}
+.pp{position:absolute;z-index:3;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(15,16,19,.46);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pp svg{width:16px;height:16px;fill:currentColor}
+.tip{position:absolute;z-index:3;left:14px;top:14px;height:44px;display:flex;align-items:center;padding:0 18px;border-radius:22px;background:rgba(15,16,19,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:15px;line-height:1;font-weight:550;transition:opacity .5s;pointer-events:none}
+.tip.off{opacity:0}
+.tip i{font-style:normal}.tip .t{display:none}
+@media (hover:none){.tip .t{display:inline}.tip .m{display:none}}
 
 .work{display:block;position:relative;text-decoration:none;min-height:min(92svh,64vw);overflow:hidden;color:var(--c);background:var(--b)}
 .work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,0,.1,1)}
@@ -65,15 +75,18 @@ a{color:inherit}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:clamp(20px,3vw,44px) var(--pad) clamp(22px,3vw,40px)}
 .foot a{font-weight:650;text-underline-offset:5px}
 
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .open{--bw:100vw;--bh:58svh;padding:calc(var(--bh) + var(--nh,18vw)*.5 + 24px) var(--pad) 22px;min-height:640px;height:max(100svh,640px)}
+  .board{left:0;bottom:auto;height:var(--bh);min-height:371px}
+  .name{bottom:auto;top:calc(var(--bh) - var(--nh,18vw)*.5)}
+  .lead{font-size:clamp(21px,5.7vw,27px)}
+  .idx{margin-bottom:0;max-width:none}
+  .idx a{padding:clamp(10px,1.55svh,15px) 0;font-size:18px}
+  .idx span{font-size:15px}
+}
+@media (min-width:761px) and (max-aspect-ratio:1/1){.lead{font-size:38px}.idx a{font-size:26px;padding:20px 0}.idx span{font-size:21px}}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.open{min-height:350px}.lead{font-size:20px}.idx a{font-size:16px;padding:7px 0}.idx{margin-bottom:calc(var(--nh,18vw) + 30px)}}
 @media (max-width:760px){
-  .name{white-space:normal;font-size:min(35vw,25svh);text-align:left;padding-left:12px;line-height:.78}
-  .name span{display:block}.name span+span{text-align:right;padding-right:18px}
-  .me{height:min(57svh,146vw)}
-  .who{left:0;right:0;width:auto;bottom:66px;background:var(--ink);color:#fff;font-size:clamp(13.5px,3.75vw,17px);white-space:nowrap;padding:15px 8px 14px;border-bottom:1px solid #555;text-align:center}
-  .idx{left:0;right:0;width:auto;display:flex;bottom:0;text-align:center;font-size:15px;line-height:1.15}
-  .idx li{flex:1 1 0;display:grid;place-items:center;padding:16px 6px 18px;background:var(--ink);color:#fff;min-height:66px}
-  .idx li+li{border-left:1px solid #555}
-  .me{bottom:112px}
   .work{min-height:0}
   .work img{position:static;width:100%;height:auto;aspect-ratio:1/1.08}
   .work .t{position:static;flex-direction:column;align-items:flex-start;padding:26px var(--pad) 44px}
@@ -88,12 +101,22 @@ a{color:inherit}
 </head>
 <body>
 <main>
-<section class="open">
-  <div class="bands"><a class="h" href="halide/" aria-label="HALIDE" tabindex="-1"></a><a class="s" href="how-to-be-human-in-space/" aria-label="How to Be Human in Space" tabindex="-1"></a><a class="p" href="pannacea/" aria-label="Pannacea" tabindex="-1"></a></div>
-  <h1 class="name"><span>Mansi</span> <span>More</span></h1>
-  <img class="me" src="img/mansi.webp" width="762" height="1200" alt="Black and white portrait of Mansi resting her chin on her hands, sunglasses in her hair">
-  <p class="who">Graphic designer. I make brands, packs and books.</p>
-  <ul class="idx"><li><a href="halide/">HALIDE</a></li><li><a href="how-to-be-human-in-space/">How to Be Human in Space</a></li><li><a href="pannacea/">Pannacea</a></li></ul>
+<section class="open" id="open">
+  <p class="lead">Graphic designer. I make brands, packs and books.</p>
+  <ul class="idx" id="idx">
+    <li style="--k:#8F959C"><a href="halide/">HALIDE<span>Branding, packaging</span></a></li>
+    <li style="--k:#F05A1E"><a href="how-to-be-human-in-space/">How to Be Human in Space<span>Book design</span></a></li>
+    <li style="--k:#6A9A1F"><a href="pannacea/">Pannacea<span>Personal brand</span></a></li>
+  </ul>
+  <h1 class="name" id="name">Mansi More</h1>
+  <div class="board" id="board">
+    <canvas id="slats" role="img" aria-label="A rotating slat billboard showing portraits of Mansi and pictures of her three projects"></canvas>
+    <p class="tip" id="tip"><i class="m">Move across to turn the slats</i><i class="t">Swipe across to turn the slats</i></p>
+    <button class="pp" id="pp" type="button" aria-label="Pause the billboard"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg></button>
+    <span class="name" id="name2" aria-hidden="true">Mansi More</span>
+    <video class="vid" id="live" src="img/me-live.mp4" poster="img/me-live.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+    <noscript><img class="still on" src="img/me-calm.webp" alt="Black and white portrait of Mansi"></noscript>
+  </div>
 </section>
 
 <a class="work wh" href="halide/" style="--b:#0C0C0E;--c:#EFEDE8"><picture><source media="(max-width:760px)" srcset="halide/img/ring.webp"><img src="halide/img/pack.webp" width="1900" height="1258" alt="Silver ring in its matte black tube" loading="lazy"></picture><div class="t"><div><h2>HALIDE</h2><p>Silver rings with a word inside that slowly appears as you wear it. Branding and packaging.</p></div><span class="go">See HALIDE</span></div></a>
@@ -112,5 +135,123 @@ a{color:inherit}
 <a class="bye" href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a>
 <footer class="foot"><span>© 2026 Mansi More</span><a href="https://mansiimoree.github.io/portfolio/">Earlier work</a></footer>
 </main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const open=$('#open'),board=$('#board'),cv=$('#slats'),vid=$('#live'),rows=[...document.querySelectorAll('#idx li')],pp=$('#pp'),tip=$('#tip');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- the name spans the page and changes colour where it crosses the board ---------- */
+const n1=$('#name'),n2=$('#name2');
+function fit(){n1.style.fontSize=n2.style.fontSize='100px';const pad=parseFloat(getComputedStyle(n1).right),w=n1.offsetWidth,s=100*(document.documentElement.clientWidth-pad*2)/(w-6.2);
+  n1.style.fontSize=n2.style.fontSize=s+'px';open.style.setProperty('--nh',n1.offsetHeight+'px')}
+
+/* ---------- what the board shows: a portrait, then a project, and so on ---------- */
+const IMG=['me-live','me-calm','me-bandana','me-shades','w-halide','w-space','w-pannacea'],ME=[1,0,2,3],WORK=[4,5,6];
+let mi=0,wi=-1,side=0;
+const next=()=>{side^=1;if(side){wi=(wi+1)%3;return WORK[wi]}mi=(mi+1)%4;return ME[mi]};
+const TINT={4:'#D9DDE2',5:'#F8D8C8',6:'#DDE8BF'};
+const mark=t=>{board.classList.toggle('lit',t===6);if(t===0)playVid();open.style.setProperty('--bg',TINT[t]||'#EDEFF1');mark0(t)},mark0=t=>rows.forEach((r,i)=>r.classList.toggle('on',WORK[i]===t));
+const pics=IMG.map(()=>null);
+const load=i=>pics[i]||(pics[i]=new Promise((ok,no)=>{const im=new Image();im.onload=()=>{im.decode?im.decode().then(()=>ok(im),()=>ok(im)):ok(im)};im.onerror=no;im.src=`img/${IMG[i]}.webp`}));
+
+let paused=false,seen=true,gl=null,plain=false;
+try{gl=cv.getContext('webgl',{alpha:false,antialias:true,powerPreference:'low-power'})}catch(e){}
+
+/* ---------- drawing ---------- */
+let N=11,W=1,H=1,Q=1,S=[],tex=[],ready=[],prog,loc={},buf,raf=0,target=0,busyTill=0,px=-1e4,over=false,lastV=-1;
+const VS='attribute vec4 p;attribute vec4 q;varying vec4 v;void main(){gl_Position=p;v=q;}';
+const FS=`precision highp float;uniform sampler2D T;uniform vec2 A;uniform vec2 R;uniform float E;varying vec4 v;
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+void main(){float ra=A.x/A.y,rt=.8;vec2 u=v.xy;if(ra>rt){u.y=(u.y-.5)*rt/ra+.5-(1.-rt/ra)*.5*E;}else{u.x=(u.x-.5)*ra/rt+.5;}
+ vec3 c=texture2D(T,u).rgb;float a=v.z,co=cos(a);
+ c*=.30+.70*pow(max(co,0.),.75);
+ float sp=max(0.,sin(a)*.72+co*.69-.62)/.38;c+=(1.-step(abs(a),.004))*sp*sp*.16*smoothstep(0.,.25,abs(a));
+ float d=min(v.w,1.-v.w)*R.x;c*=mix(.8,1.,smoothstep(.2,1.6*R.y,d));
+ c+=(h(gl_FragCoord.xy+E)-.5)*.035;
+ gl_FragColor=vec4(c,1.);}`;
+function setup(){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(prog,0,'p');gl.bindAttribLocation(prog,1,'q');gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');gl.useProgram(prog);
+  'ARET'.split('').forEach(k=>loc[k]=gl.getUniformLocation(prog,k));
+  buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,16);
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(.055,.058,.068,1);
+  for(let i=0;i<=IMG.length;i++){tex[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([21,22,26]));[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,...a))}}
+const put=(i,src)=>{gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)};
+const need=i=>load(i).then(im=>{if(!ready[i]&&gl&&!plain){put(i,im);ready[i]=true}ready[i]=true});
+const BLANK=IMG.length,FLIP=1050,ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function size(){fit();const r=board.getBoundingClientRect();W=r.width;H=r.height;const n=W<560?8:clamp(Math.round(W/62),9,15);
+  if(n!==N||!S.length){const t=S.length?S[0].to:BLANK;N=n;S=Array.from({length:N},()=>({fr:t,to:t,t0:0,d:1,on:false,k:0}))}
+  if(plain)return;Q=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*Q);cv.height=Math.round(H*Q);gl.viewport(0,0,cv.width,cv.height);wake()}
+const F=2100,V=new Float32Array(48);
+function face(i,th,t){ /* one side of one slat, turned by th about its own axis */
+  const w=W/N,r=w*.2887,cx=(i+.5)*w,c=Math.cos(th),s=Math.sin(th);if(c<-.2)return;
+  const pt=(e)=>{const x=e*w/2,X=cx+x*c+r*s,Z=-x*s+r*c-r,k=(F-Z)/F;return[((X-W/2)/(W/2)),Z,k,(i+(e+1)/2)/N,(e+1)/2]};
+  const a=pt(-1),b=pt(1),o=[[a,0],[b,0],[a,1],[a,1],[b,0],[b,1]];
+  o.forEach(([p,y],j)=>{const m=j*8;V[m]=p[0];V[m+1]=1-2*y;V[m+2]=-p[1]/(w*2)*p[2];V[m+3]=p[2];V[m+4]=p[3];V[m+5]=y;V[m+6]=th;V[m+7]=p[4]});
+  gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1f(loc.E,t>3?0:.4);gl.bufferData(gl.ARRAY_BUFFER,V,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6)}
+function draw(now){raf=0;if(plain||!seen||document.hidden)return;let move=false,live=false;
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(loc.A,W,H);gl.uniform2f(loc.R,W/N*Q,Q);
+  for(const s of S)if(s.fr===0||s.to===0)live=true;
+  if(live&&vid.readyState>=2&&!vid.paused&&vid.currentTime!==lastV){try{put(0,vid);lastV=vid.currentTime}catch(e){}}
+  const w=W/N;
+  S.forEach((s,i)=>{let p=0;if(s.on){p=clamp((now-s.t0)/FLIP,0,1);move=true;if(p>=1){s.on=false;s.fr=s.to;p=0}}
+    const dx=(i+.5)*w-px,want=over&&!calm?-.2*Math.exp(-(dx*dx)/(w*w*3.2))*clamp(dx/w,-1,1):0;s.k+=(want-s.k)*.14;if(Math.abs(want-s.k)>.002)move=true;
+    const e=calm?(p>0?1:0):ez(p),a=s.d*e*Math.PI*2/3+s.k*(1-Math.sin(Math.PI*p));
+    if(!s.on){face(i,s.k,s.to);return}
+    face(i,a,s.fr);face(i,a-s.d*Math.PI*2/3,s.to)});
+  if(!live&&target!==0&&!vid.paused)vid.pause();
+  if(move||(live&&!paused&&!vid.paused))raf=requestAnimationFrame(draw)}
+const wake=()=>{if(!raf&&!plain)raf=requestAnimationFrame(draw)};
+
+/* ---------- turning ---------- */
+const settled=()=>S.every(s=>!s.on&&s.to===target);
+function turn(i,t,d,wait=0){const s=S[i];if(!s||s.to===t)return false;const now=performance.now();if(s.on){s.fr=(now-s.t0)/FLIP>.5?s.to:s.fr}s.to=t;s.d=d;s.on=true;s.t0=now+wait;s.on=true;busyTill=Math.max(busyTill,s.t0+FLIP);wake();return true}
+function wave(t,from=0,d=1){target=t;mark(t);if(plain){show(t);return}need(t).then(()=>{if(target!==t)return;let c=0;S.map((s,i)=>i).sort((a,b)=>Math.abs(a-from)-Math.abs(b-from)).forEach(i=>{if(turn(i,t,i<from?-d:d,calm?0:Math.abs(i-from)*52))c++});if(c)wake()})}
+let clock=0;const plan=(ms=4300)=>{clearTimeout(clock);if(!paused&&!calm)clock=setTimeout(()=>{if(!seen||document.hidden||over&&hot){plan(1200);return}if(settled()||plain)wave(next(),0,1);plan()},ms)};
+
+/* your hand turns the slats it passes over; the rest follow when you stop */
+let last=-1,heal=0,hot=false,fresh=true,down=false;
+function pass(x,y){const r=board.getBoundingClientRect();px=x-r.left;const i=clamp(Math.floor(px/(W/N)),0,N-1);if(plain){return}
+  if(i===last){wake();return}
+  if(last<0){last=i;wake();return}
+  const d=i>last?1:-1;hot=true;
+  if(fresh||(settled()&&performance.now()>busyTill+250)){const t=next();target=t;need(t);need(peek());fresh=false;mark(t)}
+  if(ready[target])for(let j=last;j!==i+d;j+=d)turn(j,target,d);
+  last=i;tip.classList.add('off');clearTimeout(heal);heal=setTimeout(()=>{hot=false;fresh=true;wave(target,last,1);plan()},650);plan()}
+const peek=()=>side?ME[(mi+1)%4]:WORK[(wi+1)%3];
+board.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){over=true;last=-1;plain&&wave(next())}});
+board.addEventListener('pointerleave',()=>{over=false;last=-1;px=-1e4;wake()});
+board.addEventListener('pointerdown',e=>{if(e.target.closest('.pp'))return;down=true;last=-1;pass(e.clientX);if(e.pointerType!=='mouse'){sx=e.clientX;moved=false}});
+let sx=0,moved=false;
+board.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){over=true;pass(e.clientX)}else if(down){if(Math.abs(e.clientX-sx)>6)moved=true;pass(e.clientX)}});
+const up=e=>{if(!down)return;down=false;if(e.type==='pointerup'&&(e.pointerType!=='mouse'&&!moved||e.pointerType==='mouse'&&!hot)&&!e.target.closest('.pp')){const i=plain?0:clamp(Math.floor((e.clientX-board.getBoundingClientRect().left)/(W/N)),0,N-1);tip.classList.add('off');wave(next(),i,1);plan()}if(e.pointerType!=='mouse'){px=-1e4;last=-1;wake()}};
+board.addEventListener('pointerup',up);board.addEventListener('pointercancel',up);
+
+/* pointing at a project turns the board to it */
+rows.forEach((r,i)=>{const go=()=>{if(target===WORK[i])return;wi=i;side=1;wave(WORK[i],0,1);clearTimeout(clock);if(!paused&&!calm)plan(6000)};r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go()});r.firstElementChild.addEventListener('focus',()=>{if(r.firstElementChild.matches(':focus-visible'))go()})});
+
+/* ---------- pause ---------- */
+const IC={p:'<path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/>',g:'<path d="M4 2v12l9.500-6z"/>'};
+const playVid=()=>{if(paused||calm||target!==0)return;const p=vid.play();if(p)p.then(wake,()=>{})};
+pp.onclick=()=>{paused=!paused;pp.firstElementChild.innerHTML=paused?IC.g:IC.p;pp.setAttribute('aria-label',paused?'Play the billboard':'Pause the billboard');if(paused){vid.pause();clearTimeout(clock)}else{playVid();plan(900)}};
+if(calm)pp.hidden=true;
+
+/* ---------- if a browser can't draw the slats, the pictures simply cross-fade ---------- */
+const stills=[];
+function show(t){need(t).then(()=>{if(target!==t)return;if(!stills[t]){const im=document.createElement('img');im.className='still';im.alt='';im.src=`img/${IMG[t]}.webp`;board.insertBefore(im,pp);stills[t]=im;im.getBoundingClientRect()}stills.forEach((s,i)=>s&&s.classList.toggle('on',i===t))})}
+function goPlain(){plain=true;cancelAnimationFrame(raf);cv.style.display='none';tip.remove()}
+
+/* ---------- start ---------- */
+if(gl){try{setup()}catch(e){console.warn(e);goPlain()}}else goPlain();
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();goPlain();show(target)});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen){playVid();wake()}else vid.pause()}).observe(board);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){playVid();wake()}});
+addEventListener('resize',size);vid.addEventListener('playing',wake);
+size();if(document.fonts)document.fonts.load('560 100px Archivo').then(size);
+wave(1,0,1);plan(4600);setTimeout(()=>tip.classList.add('off'),9000);
+addEventListener('load',()=>{IMG.forEach((_,i)=>need(i))});
+})();
+</script>
 </body>
 </html>
